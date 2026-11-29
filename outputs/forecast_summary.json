@@ -1,0 +1,15 @@
+{
+ "rows": 58219,
+ "units_19m": 2773976,
+ "revenue_19m_usd": 2496562336.0699997,
+ "eol_taper": 0.549548757618378,
+ "orion_factor": 0.2,
+ "rules": {
+  "model": 57466,
+  "lost account: 0": 304,
+  "after EOL: 0": 156,
+  "Orion shutdown": 124,
+  "launch_ramp": 117,
+  "EOL taper": 52
+ }
+}

@@ -1,0 +1,875 @@
+{
+ "summary": {
+  "train_rows_raw": 248248,
+  "train_rows_after_dedup": 244566,
+  "grid_rows": 245538,
+  "grid_missing_months": 1326,
+  "keys": 3083,
+  "revenue_reconciles_pct_before": 97.88,
+  "revenue_reconciles_pct_after": 100.0,
+  "stockout_shipped_matches_clean_units_pct": 100.0,
+  "train_rows_changed": 36814
+ },
+ "issues_by_type": [
+  {
+   "file": "events_calendar.csv",
+   "issue_type": "event_date_format",
+   "severity": "info",
+   "rows": 20
+  },
+  {
+   "file": "events_calendar.csv",
+   "issue_type": "event_open_ended",
+   "severity": "info",
+   "rows": 1
+  },
+  {
+   "file": "inventory_stockouts.csv",
+   "issue_type": "fill_rate_wrong",
+   "severity": "error",
+   "rows": 5469
+  },
+  {
+   "file": "macro_indicators.csv",
+   "issue_type": "macro_blank",
+   "severity": "error",
+   "rows": 5
+  },
+  {
+   "file": "macro_indicators.csv",
+   "issue_type": "macro_decimal_shift",
+   "severity": "error",
+   "rows": 1
+  },
+  {
+   "file": "macro_indicators.csv",
+   "issue_type": "macro_duplicate_month",
+   "severity": "error",
+   "rows": 1
+  },
+  {
+   "file": "macro_indicators.csv",
+   "issue_type": "macro_fraction_not_percent",
+   "severity": "error",
+   "rows": 12
+  },
+  {
+   "file": "sku_master.csv",
+   "issue_type": "master_wrong_business_unit",
+   "severity": "error",
+   "rows": 1
+  },
+  {
+   "file": "train.csv",
+   "issue_type": "channel_label",
+   "severity": "error",
+   "rows": 3683
+  },
+  {
+   "file": "train.csv",
+   "issue_type": "currency_eur",
+   "severity": "error",
+   "rows": 996
+  },
+  {
+   "file": "train.csv",
+   "issue_type": "customer_spelling",
+   "severity": "error",
+   "rows": 2455
+  },
+  {
+   "file": "train.csv",
+   "issue_type": "date_format",
+   "severity": "error",
+   "rows": 9821
+  },
+  {
+   "file": "train.csv",
+   "issue_type": "date_year_typo",
+   "severity": "error",
+   "rows": 30
+  },
+  {
+   "file": "train.csv",
+   "issue_type": "description_blank",
+   "severity": "error",
+   "rows": 982
+  },
+  {
+   "file": "train.csv",
+   "issue_type": "duplicate_load",
+   "severity": "error",
+   "rows": 2950
+  },
+  {
+   "file": "train.csv",
+   "issue_type": "erp_migration_not_migrated",
+   "severity": "error",
+   "rows": 380
+  },
+  {
+   "file": "train.csv",
+   "issue_type": "family_blank",
+   "severity": "error",
+   "rows": 1228
+  },
+  {
+   "file": "train.csv",
+   "issue_type": "pack_of_10_exact_from_stockouts",
+   "severity": "error",
+   "rows": 36
+  },
+  {
+   "file": "train.csv",
+   "issue_type": "pack_of_10_price",
+   "severity": "error",
+   "rows": 385
+  },
+  {
+   "file": "train.csv",
+   "issue_type": "pack_of_10_units",
+   "severity": "error",
+   "rows": 385
+  },
+  {
+   "file": "train.csv",
+   "issue_type": "price_x100_cents",
+   "severity": "error",
+   "rows": 614
+  },
+  {
+   "file": "train.csv",
+   "issue_type": "price_zero",
+   "severity": "error",
+   "rows": 295
+  },
+  {
+   "file": "train.csv",
+   "issue_type": "price_zero_on_no_order",
+   "severity": "info",
+   "rows": 36057
+  },
+  {
+   "file": "train.csv",
+   "issue_type": "region_blank",
+   "severity": "error",
+   "rows": 737
+  },
+  {
+   "file": "train.csv",
+   "issue_type": "region_label",
+   "severity": "error",
+   "rows": 6117
+  },
+  {
+   "file": "train.csv",
+   "issue_type": "restatement",
+   "severity": "error",
+   "rows": 732
+  },
+  {
+   "file": "train.csv",
+   "issue_type": "revenue_mismatch_other",
+   "severity": "error",
+   "rows": 169
+  },
+  {
+   "file": "train.csv",
+   "issue_type": "revenue_x10",
+   "severity": "error",
+   "rows": 412
+  },
+  {
+   "file": "train.csv",
+   "issue_type": "revenue_zero_units_positive",
+   "severity": "error",
+   "rows": 295
+  },
+  {
+   "file": "train.csv",
+   "issue_type": "row_missing_month",
+   "severity": "error",
+   "rows": 1
+  },
+  {
+   "file": "train.csv",
+   "issue_type": "row_missing_restored_from_stockouts",
+   "severity": "error",
+   "rows": 26
+  },
+  {
+   "file": "train.csv",
+   "issue_type": "sku_format",
+   "severity": "error",
+   "rows": 3683
+  },
+  {
+   "file": "train.csv",
+   "issue_type": "units_corrected_from_stockouts",
+   "severity": "error",
+   "rows": 2
+  },
+  {
+   "file": "train.csv",
+   "issue_type": "units_div10",
+   "severity": "error",
+   "rows": 13
+  },
+  {
+   "file": "train.csv",
+   "issue_type": "units_mismatch_other",
+   "severity": "error",
+   "rows": 6
+  },
+  {
+   "file": "train.csv",
+   "issue_type": "units_missing_from_revenue",
+   "severity": "error",
+   "rows": 2545
+  },
+  {
+   "file": "train.csv",
+   "issue_type": "units_missing_zero_revenue",
+   "severity": "error",
+   "rows": 619
+  },
+  {
+   "file": "train.csv",
+   "issue_type": "units_negative",
+   "severity": "error",
+   "rows": 491
+  },
+  {
+   "file": "train.csv",
+   "issue_type": "units_thousands_separator",
+   "severity": "error",
+   "rows": 44
+  },
+  {
+   "file": "train.csv",
+   "issue_type": "units_x10",
+   "severity": "error",
+   "rows": 282
+  },
+  {
+   "file": "train.csv",
+   "issue_type": "units_x100",
+   "severity": "error",
+   "rows": 75
+  },
+  {
+   "file": "train.csv",
+   "issue_type": "year_month_disagree_with_date",
+   "severity": "error",
+   "rows": 246
+  }
+ ],
+ "distinct_labels": {
+  "Date": {
+   "before": 667,
+   "after": 94
+  },
+  "SKU_ID": {
+   "before": 2659,
+   "after": 598
+  },
+  "Region": {
+   "before": 31,
+   "after": 6
+  },
+  "Customer_Name": {
+   "before": 220,
+   "after": 12
+  },
+  "Sales_Channel": {
+   "before": 17,
+   "after": 4
+  },
+  "Product_Family": {
+   "before": 8,
+   "after": 7
+  }
+ },
+ "blanks": {
+  "Region": {
+   "before": 745,
+   "after": 0
+  },
+  "Product_Family": {
+   "before": 1252,
+   "after": 0
+  },
+  "SKU_Description": {
+   "before": 996,
+   "after": 0
+  },
+  "Units_Sold": {
+   "before": 3362,
+   "after": 380
+  },
+  "Revenue_USD": {
+   "before": 383,
+   "after": 380
+  }
+ },
+ "profile_before": {
+  "train.csv": {
+   "rows": 248248,
+   "columns": {
+    "Record_ID": {
+     "distinct": 244566,
+     "blanks": 0,
+     "patterns": {
+      "aaa-9999999": 248248
+     }
+    },
+    "Date": {
+     "distinct": 667,
+     "blanks": 0,
+     "patterns": {
+      "9999-99": 238281,
+      "9999/99": 1703,
+      "aaa 9999": 1689,
+      "9999-99-99": 1672,
+      "aaa-9999": 1659,
+      "99/9999": 1623,
+      "99-9999": 1621
+     }
+    },
+    "Year": {
+     "distinct": 8,
+     "blanks": 0,
+     "patterns": {
+      "9999": 248248
+     }
+    },
+    "Month": {
+     "distinct": 12,
+     "blanks": 0,
+     "patterns": {
+      "9": 190179,
+      "99": 58069
+     }
+    },
+    "Product_Family": {
+     "distinct": 8,
+     "blanks": 1252,
+     "patterns": {
+      "aaaaaaaaaa aaaaaaaaaa": 69705,
+      "aaaaaaaaa aaaaaaa": 37953,
+      "aaaaaaaaa aaaaaaaa aaaaa": 36162,
+      "aaaaaaa & aaaaaaaaaa": 35454,
+      "aaaaa & aaaaaa aaaaaaa": 35045,
+      "aaaaaaa aaaaaaaaaa": 32677,
+      "": 1252
+     }
+    },
+    "Business_Unit": {
+     "distinct": 5,
+     "blanks": 0,
+     "patterns": {
+      "aaaaaaaa aaaaaaaaaaaaa": 71981,
+      "aaaaa aaaaaaa aaaaa": 70987,
+      "aaaaa & aaaaa aaaaaaa": 36360,
+      "aaaaaa & aaaaaaaaaa": 35225,
+      "aaaaaaaaaaa & aaaaaaaa": 33695
+     }
+    },
+    "SKU_ID": {
+     "distinct": 2659,
+     "blanks": 0,
+     "patterns": {
+      "aaa-999": 245275,
+      "aaa999": 767,
+      " aaa-999": 749,
+      "aaa_999": 719,
+      "aaa-99": 644,
+      "aaa-9": 94
+     }
+    },
+    "SKU_Description": {
+     "distinct": 599,
+     "blanks": 996,
+     "patterns": {
+      "aaaaa 99 aa aaaaa aaaaa aaaaaaa": 1234,
+      "aaaaaaaa 99 aa aaaaa aaaaa aaaaaaa": 1188,
+      "aaaaa 99 aa aaaaaa aaaaaaa aaaaaaaa": 1073,
+      "aaaaaaaaaa 999 aa aaaaaa aaaaaaa aaaaaaaa": 1067,
+      "aaaaa-aaaa 99 aa aaaaaaaaaa aaaaaaaaa aaaaaa": 1064,
+      "aaaaa-aaaa 99 aa aaaaaaaa aaaaaa aaaaaaaa": 1062,
+      "aaaaaaaaaa 999 aa aaaaaaaaa aaaaaaaa": 1061,
+      "aaaaa-aaaa 99 aa aaaaaaa aaaa aaaaaaaa": 1060
+     }
+    },
+    "Customer_Name": {
+     "distinct": 220,
+     "blanks": 0,
+     "patterns": {
+      "aaaaaaa aaaa": 26819,
+      "aaaaaa aaaa aaaaa": 26364,
+      "aaaaa aaaaaaaaa": 25344,
+      "aaaaaaa aaaaa aaaaaaa": 24431,
+      "aaaaaaaa aaaaaaaa": 24118,
+      "aaaa aaaa aaa": 23632,
+      "aaaaaaa aaaaaaaaaa": 23333,
+      "aaaaa aaaaa aaaaa": 21774
+     }
+    },
+    "Sales_Channel": {
+     "distinct": 17,
+     "blanks": 0,
+     "patterns": {
+      "aaaaaa aaa": 95178,
+      "aaaa-9 aaaaaaaaaaa": 78106,
+      "aaaaaaaaaaa": 41279,
+      "aaaaaa": 31740,
+      "aaaa 9 aaaaaaaaaaa": 412,
+      "a9 aaaaaaaaaaa": 403,
+      "aaaaaa-aaa": 373,
+      "aaa aaaaaa": 370
+     }
+    },
+    "Region": {
+     "distinct": 31,
+     "blanks": 745,
+     "patterns": {
+      "aaaaa aaaaaaa": 84885,
+      "aaaaa": 44319,
+      "aaaaaa": 43406,
+      "aaaa aaaaaaa": 43146,
+      "aaaaaa aaaa & aaaaaa": 28327,
+      "": 745,
+      "aa": 517,
+      "aaaaa ": 369
+     }
+    },
+    "Units_Sold": {
+     "distinct": 908,
+     "blanks": 3362,
+     "patterns": {
+      "99": 171754,
+      "9": 46467,
+      "999": 25841,
+      "": 3362,
+      "-99": 408,
+      "-": 218,
+      "-999": 67,
+      "9999": 62
+     }
+    },
+    "Unit_Price_USD": {
+     "distinct": 5633,
+     "blanks": 0,
+     "patterns": {
+      "999.99": 136140,
+      "9999.99": 53207,
+      "9.9": 36777,
+      "999.9": 14780,
+      "9999.9": 6654,
+      "99999.9": 522,
+      "999999.9": 168
+     }
+    },
+    "Revenue_USD": {
+     "distinct": 154738,
+     "blanks": 383,
+     "patterns": {
+      "99999.99": 126034,
+      "99999.9": 46759,
+      "9.9": 36729,
+      "9999.99": 16834,
+      "999999.99": 10282,
+      "9999.9": 6073,
+      "999999.9": 4220,
+      "": 383
+     }
+    },
+    "Load_Timestamp": {
+     "distinct": 239221,
+     "blanks": 0,
+     "patterns": {
+      "9999-99-99 99:99:99": 248248
+     }
+    }
+   }
+  },
+  "macro_indicators.csv": {
+   "rows": 114,
+   "columns": {
+    "Date": {
+     "distinct": 113,
+     "blanks": 0,
+     "patterns": {
+      "9999-99": 114
+     }
+    },
+    "Year": {
+     "distinct": 10,
+     "blanks": 0,
+     "patterns": {
+      "9999": 114
+     }
+    },
+    "Month": {
+     "distinct": 12,
+     "blanks": 0,
+     "patterns": {
+      "9": 87,
+      "99": 27
+     }
+    },
+    "ISM_Manufacturing_PMI": {
+     "distinct": 79,
+     "blanks": 0,
+     "patterns": {
+      "99.9": 113,
+      "9.99": 1
+     }
+    },
+    "Auto_Production_YoY_Pct": {
+     "distinct": 80,
+     "blanks": 0,
+     "patterns": {
+      "9.9": 78,
+      "-9.999": 12,
+      "-99.9": 10,
+      "-9.9": 8,
+      "99.9": 6
+     }
+    },
+    "Vehicle_Inventory_Days": {
+     "distinct": 96,
+     "blanks": 1,
+     "patterns": {
+      "99.9": 113,
+      "": 1
+     }
+    },
+    "Raw_Material_Cost_Index": {
+     "distinct": 100,
+     "blanks": 0,
+     "patterns": {
+      "99.9": 59,
+      "999.9": 55
+     }
+    },
+    "New_Vehicle_Orders_Index": {
+     "distinct": 82,
+     "blanks": 1,
+     "patterns": {
+      "999.9": 75,
+      "99.9": 38,
+      "": 1
+     }
+    },
+    "Industrial_Util_Rate_Pct": {
+     "distinct": 63,
+     "blanks": 1,
+     "patterns": {
+      "99.9": 113,
+      "": 1
+     }
+    },
+    "Fuel_Price_Index": {
+     "distinct": 103,
+     "blanks": 1,
+     "patterns": {
+      "99.9": 76,
+      "999.9": 37,
+      "": 1
+     }
+    },
+    "EV_Adoption_Index": {
+     "distinct": 97,
+     "blanks": 1,
+     "patterns": {
+      "99.9": 113,
+      "": 1
+     }
+    }
+   }
+  },
+  "sku_master.csv": {
+   "rows": 601,
+   "columns": {
+    "SKU_ID": {
+     "distinct": 601,
+     "blanks": 0,
+     "patterns": {
+      "aaa-999": 601
+     }
+    },
+    "Product_Family": {
+     "distinct": 7,
+     "blanks": 0,
+     "patterns": {
+      "aaaaaaaaaa aaaaaaaaaa": 174,
+      "aaaaaaaaa aaaaaaa": 89,
+      "aaaaaaa & aaaaaaaaaa": 87,
+      "aaaaaaaaa aaaaaaaa aaaaa": 87,
+      "aaaaa & aaaaaa aaaaaaa": 84,
+      "aaaaaaa aaaaaaaaaa": 80
+     }
+    },
+    "Business_Unit": {
+     "distinct": 5,
+     "blanks": 0,
+     "patterns": {
+      "aaaaaaaa aaaaaaaaaaaaa": 173,
+      "aaaaa aaaaaaa aaaaa": 169,
+      "aaaaa & aaaaa aaaaaaa": 88,
+      "aaaaaaaaaaa & aaaaaaaa": 87,
+      "aaaaaa & aaaaaaaaaa": 84
+     }
+    },
+    "SKU_Description": {
+     "distinct": 601,
+     "blanks": 0,
+     "patterns": {
+      "aaaaaaa 99 aa aaaaa aaaaa aaaaaaa": 3,
+      "aaaaaaaa 99 aa aaaaa aaaaa aaaaaaa": 3,
+      "aaaaa 99 aa aaaaa aaaaa aaaaaaa": 3,
+      "aaaaa-aaaa 99 aa aaaaa aaaaa aaaaaaa": 3,
+      "aaaaaaaaaa 999 aa aaaaa aaaaa aaaaaaa": 3,
+      "aaaaa 99 aa aaaaaaaaaa aaaaaaaaa aaaaaa": 2,
+      "aaaaaaa 99 aa aaaaaaaaaa aaaaaaaaa aaaaaa": 2,
+      "aaaaaaaa 99 aa aaaaaaaaaa aaaaaaaaa aaaaaa": 2
+     }
+    },
+    "Size_Class": {
+     "distinct": 5,
+     "blanks": 0,
+     "patterns": {
+      "aaaaa 99": 126,
+      "aaaaaaaa 99": 123,
+      "aaaaaaa 99": 122,
+      "aaaaaaaaaa 999": 118,
+      "aaaaa-aaaa 99": 112
+     }
+    },
+    "Powertrain_Application": {
+     "distinct": 3,
+     "blanks": 0,
+     "patterns": {
+      "aaaaaaaaa": 440,
+      "aaa": 93,
+      "aa": 68
+     }
+    },
+    "Launch_Date": {
+     "distinct": 183,
+     "blanks": 0,
+     "patterns": {
+      "9999-99": 601
+     }
+    },
+    "EOL_Date": {
+     "distinct": 10,
+     "blanks": 592,
+     "patterns": {
+      "": 592,
+      "9999-99": 9
+     }
+    },
+    "Replaces_SKU": {
+     "distinct": 10,
+     "blanks": 592,
+     "patterns": {
+      "": 592,
+      "aaa-999": 9
+     }
+    },
+    "Lifecycle_Status": {
+     "distinct": 4,
+     "blanks": 0,
+     "patterns": {
+      "aaaaaa": 589,
+      "aaaaaaaaaaaa": 6,
+      "aaa aaaaaaaaa": 3,
+      "aaaaaaa aaaaaa": 3
+     }
+    }
+   }
+  },
+  "inventory_stockouts.csv": {
+   "rows": 5830,
+   "columns": {
+    "Date": {
+     "distinct": 94,
+     "blanks": 0,
+     "patterns": {
+      "9999-99": 5830
+     }
+    },
+    "SKU_ID": {
+     "distinct": 520,
+     "blanks": 0,
+     "patterns": {
+      "aaa-999": 5830
+     }
+    },
+    "Region": {
+     "distinct": 6,
+     "blanks": 0,
+     "patterns": {
+      "aaaaa aaaaaaa": 2049,
+      "aaaaaa": 1084,
+      "aaaa aaaaaaa": 1056,
+      "aaaaa": 1050,
+      "aaaaaa aaaa & aaaaaa": 591
+     }
+    },
+    "Requested_Units": {
+     "distinct": 257,
+     "blanks": 0,
+     "patterns": {
+      "99": 4007,
+      "9": 1374,
+      "999": 449
+     }
+    },
+    "Carried_In_Units": {
+     "distinct": 43,
+     "blanks": 0,
+     "patterns": {
+      "9": 5680,
+      "99": 150
+     }
+    },
+    "Shipped_Units": {
+     "distinct": 183,
+     "blanks": 0,
+     "patterns": {
+      "99": 3687,
+      "9": 1990,
+      "999": 153
+     }
+    },
+    "Backordered_Units": {
+     "distinct": 68,
+     "blanks": 0,
+     "patterns": {
+      "9": 5187,
+      "99": 643
+     }
+    },
+    "Lost_Units": {
+     "distinct": 125,
+     "blanks": 0,
+     "patterns": {
+      "9": 3084,
+      "99": 2699,
+      "999": 47
+     }
+    },
+    "Fill_Rate_Pct": {
+     "distinct": 823,
+     "blanks": 0,
+     "patterns": {
+      "99.9": 5830
+     }
+    },
+    "Stockout_Days": {
+     "distinct": 25,
+     "blanks": 0,
+     "patterns": {
+      "99": 3599,
+      "9": 2231
+     }
+    },
+    "Reason": {
+     "distinct": 5,
+     "blanks": 0,
+     "patterns": {
+      "aaaaaaaaaaaaa aaaaaaaaaa": 4314,
+      "aaaaaaaaa aaaaa": 391,
+      "aaaaaaaa aaaaaaa aaaa": 381,
+      "aaaaaaaa aaaaaaaaaa": 377,
+      "aaaaaaa aaaaaaaaa": 367
+     }
+    }
+   }
+  },
+  "events_calendar.csv": {
+   "rows": 68,
+   "columns": {
+    "Event_ID": {
+     "distinct": 68,
+     "blanks": 0,
+     "patterns": {
+      "aa-999": 68
+     }
+    },
+    "Start_Date": {
+     "distinct": 61,
+     "blanks": 0,
+     "patterns": {
+      "9999-99": 48,
+      "9999-99-99": 20
+     }
+    },
+    "End_Date": {
+     "distinct": 63,
+     "blanks": 1,
+     "patterns": {
+      "9999-99": 47,
+      "9999-99-99": 20,
+      "": 1
+     }
+    },
+    "Scope_Type": {
+     "distinct": 5,
+     "blanks": 0,
+     "patterns": {
+      "aaaaaa": 63,
+      "aaaaaaaa": 3,
+      "aaaaaaa_aaaaaa": 1,
+      "aaaaaaa": 1
+     }
+    },
+    "Scope_Value": {
+     "distinct": 12,
+     "blanks": 0,
+     "patterns": {
+      "aaa": 15,
+      "aaaa aaaaaaa": 12,
+      "aaaaa aaaaaaa": 12,
+      "aaaaaa": 12,
+      "aaaaaa aaaa & aaaaaa": 11,
+      "aaaaa": 2,
+      "aaaaaaaaaa aaaaaaaaaa": 1,
+      "aaaaa aaaaa aaaaa | aaaaaa": 1
+     }
+    },
+    "Event_Type": {
+     "distinct": 11,
+     "blanks": 0,
+     "patterns": {
+      "aaaaaaa": 39,
+      "aaaaa aaaaaa": 11,
+      "aaaaaaaaa": 5,
+      "aaaaaaaaaa": 5,
+      "aaaaaaaa aaaaa": 3,
+      "aaaaaa": 2,
+      "aaaaaa aaaaaaaaaa": 1,
+      "aaaaaa aaaaa": 1
+     }
+    },
+    "Description": {
+     "distinct": 26,
+     "blanks": 0,
+     "patterns": {
+      "aaaaaa aaaa-aaaaa aaaaaaaa aa aaaaa 9.9% aaaaaaaaa 9 aaaaaaa": 10,
+      "aaaaa aaa aaaa aaaaaaa aaaaaa": 10,
+      "aaaaaaa": 10,
+      "aaaaaaaa aaaaaa aaaaa aaaaaaaaa": 10,
+      "aaaaa aaaaaaaa aaaaaa aaaaaaaaa aaaaa": 9,
+      "aaaaa-99 aaaaaaaaa aaa aaaaa aaaaaaaa": 5,
+      "aaaaaaa aaaaaaaa aaaaaaa aaaaaaaaa": 1,
+      "aaaaaa aaaaaaaaaaaaa aaaaaaaa - aaaaaaa aaaaaaaaa aaaaaaaaa aaaaa aaaaaaaa aaaaaa": 1
+     }
+    }
+   }
+  }
+ }
+}

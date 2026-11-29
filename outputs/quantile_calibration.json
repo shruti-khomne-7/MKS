@@ -1,0 +1,11 @@
+{
+ "raw_share_below_p10": 0.19854931446262716,
+ "raw_share_above_p90": 0.0713312693498452,
+ "p10_factor": 0.74,
+ "p90_factor": 0.94,
+ "share_below_p10": 0.10025652366209642,
+ "share_above_p90": 0.10154798761609907,
+ "share_inside": 0.7981954887218045,
+ "origin": "2025-03",
+ "key_months": 56525
+}

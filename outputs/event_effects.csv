@@ -1,0 +1,59 @@
+event_id,event_type,scope_type,scope_value,start,end,months,description,scope_units,baseline_units,effect_pct,category,action
+EV-001,Price Change,Global,All,2019-01,2019-01,1,Annual list-price increase of about 2.0% effective 1 January,95762,,,price,revenue only; pull-forward tested separately
+EV-002,Holiday,Region,Asia Pacific,2019-02,2019-02,1,Lunar New Year holiday period,14815,23512.0,-37.0,real_event,seasonal feature
+EV-003,Holiday,Region,Middle East & Africa,2019-05,2019-06,2,Ramadan,0,,,real_event,seasonal feature
+EV-004,Holiday,Region,North America,2019-07,2019-07,1,North American summer retooling weeks,15429,30035.0,-48.6,real_event,seasonal feature
+EV-005,Holiday,Region,Europe,2019-08,2019-08,1,European summer plant shutdowns,10421,26528.0,-60.7,real_event,seasonal feature
+EV-006,Corporate,Global,All,2019-10,2019-10,1,Celeris rebrands product catalogue,114717,111698.0,2.7,no_effect_expected,no adjustment: no measurable effect
+EV-007,Price Change,Global,All,2020-01,2020-01,1,Annual list-price increase of about 2.0% effective 1 January,100404,101951.0,-1.5,price,revenue only; pull-forward tested separately
+EV-008,Holiday,Region,Asia Pacific,2020-01,2020-02,2,Lunar New Year holiday period,30403,38808.0,-21.7,real_event,seasonal feature
+EV-009,Disruption,Region,Asia Pacific,2020-02,2020-03,2,COVID-19 lockdowns and plant closures,27885,51375.0,-45.7,real_event,excluded from training
+EV-010,Disruption,Region,Europe,2020-03,2020-05,3,COVID-19 lockdowns and plant closures,34587,51141.0,-32.4,real_event,excluded from training
+EV-011,Disruption,Region,India,2020-04,2020-06,3,COVID-19 lockdowns and plant closures,18270,36445.0,-49.9,real_event,excluded from training
+EV-012,Disruption,Region,Latin America,2020-04,2020-06,3,COVID-19 lockdowns and plant closures,29295,31198.0,-6.1,real_event,excluded from training
+EV-013,Disruption,Region,North America,2020-04,2020-06,3,COVID-19 lockdowns and plant closures,31423,42314.0,-25.7,real_event,excluded from training
+EV-014,Holiday,Region,Middle East & Africa,2020-04,2020-05,2,Ramadan,0,,,real_event,seasonal feature
+EV-015,Holiday,Region,North America,2020-07,2020-07,1,North American summer retooling weeks,9969,19455.0,-48.8,real_event,seasonal feature
+EV-016,Holiday,Region,Europe,2020-08,2020-08,1,European summer plant shutdowns,8178,19472.0,-58.0,real_event,seasonal feature
+EV-017,Price Change,Global,All,2021-01,2021-01,1,Annual list-price increase of about 2.5% effective 1 January,126893,123056.0,3.1,price,revenue only; pull-forward tested separately
+EV-018,Holiday,Region,Asia Pacific,2021-02,2021-02,1,Lunar New Year holiday period,16561,27919.0,-40.7,real_event,seasonal feature
+EV-019,Supply Constraint,Product_Family,Electrical Assemblies,2021-03,2022-09,19,Global semiconductor shortage - Celeris shipments allocated below customer demand,155954,167854.0,-7.1,real_event,demand rebuilt from requested units
+EV-020,Holiday,Region,Middle East & Africa,2021-04,2021-05,2,Ramadan,0,,,real_event,seasonal feature
+EV-021,Holiday,Region,North America,2021-07,2021-07,1,North American summer retooling weeks,19831,39108.0,-49.3,real_event,seasonal feature
+EV-022,Holiday,Region,Europe,2021-08,2021-08,1,European summer plant shutdowns,12994,29737.0,-56.3,real_event,seasonal feature
+EV-023,Price Change,Global,All,2022-01,2022-01,1,Annual list-price increase of about 5.0% effective 1 January,108423,104513.0,3.7,price,revenue only; pull-forward tested separately
+EV-024,Market Entry,Region,Middle East & Africa,2022-01,2022-01,1,Celeris opens Middle East & Africa sales region,1508,,,real_event,region age feature
+EV-025,Holiday,Region,Asia Pacific,2022-02,2022-02,1,Lunar New Year holiday period,14309,22083.0,-35.2,real_event,seasonal feature
+EV-026,Holiday,Region,Middle East & Africa,2022-04,2022-05,2,Ramadan,10353,11694.0,-11.5,real_event,seasonal feature
+EV-027,Price Change,Global,All,2022-07,2022-12,6,Temporary 6% raw-material surcharge on all invoices,759039,714859.0,6.2,price,revenue only; pull-forward tested separately
+EV-028,Holiday,Region,North America,2022-07,2022-07,1,North American summer retooling weeks,14655,28675.0,-48.9,real_event,seasonal feature
+EV-029,Holiday,Region,Europe,2022-08,2022-08,1,European summer plant shutdowns,11367,25259.0,-55.0,real_event,seasonal feature
+EV-030,Announcement,Global,All,2022-11,2022-11,1,2023 price increase (about 9%) announced to customers on 15 November 2022,131679,137765.0,-4.4,price,revenue only; pull-forward tested separately
+EV-031,Price Change,Global,All,2023-01,2023-01,1,Annual list-price increase of about 9.0% effective 1 January,108030,132401.0,-18.4,price,revenue only; pull-forward tested separately
+EV-032,Holiday,Region,Asia Pacific,2023-01,2023-01,1,Lunar New Year holiday period,17639,20366.0,-13.4,real_event,seasonal feature
+EV-033,System,Region,Latin America,2023-03,2023-05,3,ERP migration in Latin America - some transactions were not migrated,50235,64469.0,-22.1,data_error,"380 rows lost in migration -> kept as missing, not zero"
+EV-034,Holiday,Region,Middle East & Africa,2023-03,2023-04,2,Ramadan,20181,24471.0,-17.5,real_event,seasonal feature
+EV-035,Corporate,Region,Asia Pacific,2023-07,2023-07,1,New regional sales director appointed,27774,26802.0,3.6,no_effect_expected,no adjustment: no measurable effect
+EV-036,Holiday,Region,North America,2023-07,2023-07,1,North American summer retooling weeks,15813,32479.0,-51.3,real_event,seasonal feature
+EV-037,Holiday,Region,Europe,2023-08,2023-08,1,European summer plant shutdowns,12053,27719.0,-56.5,real_event,seasonal feature
+EV-038,Customer Event,Customer,Nexon Motor Group | Europe,2023-10,2023-11,2,Labour strike at Nexon Motor Group European assembly plants,1138,5753.0,-80.2,real_event,excluded from training (one-off)
+EV-039,Logistics,Channel,Export,2024-01,2024-03,3,Red Sea shipping disruption delays export shipments to Europe and MEA,42378,47694.0,-11.1,real_event,smoothed across the 3 months
+EV-040,Price Change,Global,All,2024-01,2024-01,1,Annual list-price increase of about 4.5% effective 1 January,124688,126863.0,-1.7,price,revenue only; pull-forward tested separately
+EV-041,Holiday,Region,Asia Pacific,2024-02,2024-02,1,Lunar New Year holiday period,16533,24197.0,-31.7,real_event,seasonal feature
+EV-042,Holiday,Region,Middle East & Africa,2024-03,2024-04,2,Ramadan,24942,26102.0,-4.4,real_event,seasonal feature
+EV-043,Marketing,Global,All,2024-04,2024-04,1,Hannover Messe trade fair participation,142143,143700.0,-1.1,no_effect_expected,no adjustment: no measurable effect
+EV-044,Holiday,Region,North America,2024-07,2024-07,1,North American summer retooling weeks,17151,34798.0,-50.7,real_event,seasonal feature
+EV-045,Holiday,Region,Europe,2024-08,2024-08,1,European summer plant shutdowns,13751,31091.0,-55.8,real_event,seasonal feature
+EV-046,Price Change,Global,All,2025-01,2025-01,1,Annual list-price increase of about 3.7% effective 1 January,145360,145266.0,0.1,price,revenue only; pull-forward tested separately
+EV-047,Holiday,Region,Asia Pacific,2025-01,2025-02,2,Lunar New Year holiday period,47618,54379.0,-12.4,real_event,seasonal feature
+EV-048,System,Global,All,2025-02,2025-02,1,CRM platform upgrade,140097,134485.0,4.2,no_effect_expected,no adjustment: no measurable effect
+EV-049,Holiday,Region,Middle East & Africa,2025-03,2025-03,1,Ramadan,11138,15254.0,-27.0,real_event,seasonal feature
+EV-050,Holiday,Region,North America,2025-07,2025-07,1,North American summer retooling weeks,16169,32773.0,-50.7,real_event,seasonal feature
+EV-051,Holiday,Region,Europe,2025-08,2025-08,1,European summer plant shutdowns,12791,29141.0,-56.1,real_event,seasonal feature
+EV-052,Customer Event,Customer,Helios Auto Parts | India,2025-09,2026-10,14,Helios Auto Parts commissions second Indian assembly line (permanent capacity increase),55311,45765.0,20.9,real_event,level shift kept; model uses post-Sep 2025 level
+EV-053,Price Change,Global,All,2026-01,2026-01,1,Annual list-price increase of about 3.7% effective 1 January,127421,125237.0,1.7,price,revenue only; pull-forward tested separately
+EV-054,Holiday,Region,Asia Pacific,2026-02,2026-02,1,Lunar New Year holiday period,16255,24701.0,-34.2,real_event,seasonal feature
+EV-055,Holiday,Region,Middle East & Africa,2026-02,2026-03,2,Ramadan,22358,24254.0,-7.8,real_event,seasonal feature
+EV-056,Holiday,Region,North America,2026-07,2026-07,1,North American summer retooling weeks,19042,35516.0,-46.4,real_event,seasonal feature
+EV-057,Holiday,Region,Europe,2026-08,2026-08,1,European summer plant shutdowns,14015,31367.0,-55.3,real_event,seasonal feature
+EV-058,Marketing,Region,India,2026-09,2026-09,1,"Dealer conference, Pune",29404,29682.0,-0.9,no_effect_expected,no adjustment: no measurable effect

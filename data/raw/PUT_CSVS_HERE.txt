@@ -1,0 +1,1 @@
+Put the 7 CSVs from student_data.zip here (train.csv, test.csv, sku_master.csv, events_calendar.csv, inventory_stockouts.csv, macro_indicators.csv, sample_submission.csv).

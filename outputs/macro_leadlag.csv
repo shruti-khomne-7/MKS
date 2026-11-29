@@ -1,0 +1,729 @@
+family,indicator,lag,corr
+Brake & Safety Systems,ISM_Manufacturing_PMI,0,-0.138
+Brake & Safety Systems,ISM_Manufacturing_PMI,1,-0.174
+Brake & Safety Systems,ISM_Manufacturing_PMI,2,-0.239
+Brake & Safety Systems,ISM_Manufacturing_PMI,3,-0.297
+Brake & Safety Systems,ISM_Manufacturing_PMI,4,-0.368
+Brake & Safety Systems,ISM_Manufacturing_PMI,5,-0.421
+Brake & Safety Systems,ISM_Manufacturing_PMI,6,-0.475
+Brake & Safety Systems,ISM_Manufacturing_PMI,7,-0.523
+Brake & Safety Systems,ISM_Manufacturing_PMI,8,-0.538
+Brake & Safety Systems,ISM_Manufacturing_PMI,9,-0.536
+Brake & Safety Systems,ISM_Manufacturing_PMI,10,-0.541
+Brake & Safety Systems,ISM_Manufacturing_PMI,11,-0.543
+Brake & Safety Systems,ISM_Manufacturing_PMI,12,-0.543
+Brake & Safety Systems,Auto_Production_YoY_Pct,0,0.457
+Brake & Safety Systems,Auto_Production_YoY_Pct,1,0.553
+Brake & Safety Systems,Auto_Production_YoY_Pct,2,0.624
+Brake & Safety Systems,Auto_Production_YoY_Pct,3,0.63
+Brake & Safety Systems,Auto_Production_YoY_Pct,4,0.479
+Brake & Safety Systems,Auto_Production_YoY_Pct,5,0.339
+Brake & Safety Systems,Auto_Production_YoY_Pct,6,0.246
+Brake & Safety Systems,Auto_Production_YoY_Pct,7,0.144
+Brake & Safety Systems,Auto_Production_YoY_Pct,8,0.035
+Brake & Safety Systems,Auto_Production_YoY_Pct,9,-0.079
+Brake & Safety Systems,Auto_Production_YoY_Pct,10,-0.205
+Brake & Safety Systems,Auto_Production_YoY_Pct,11,-0.338
+Brake & Safety Systems,Auto_Production_YoY_Pct,12,-0.473
+Brake & Safety Systems,Vehicle_Inventory_Days,0,0.329
+Brake & Safety Systems,Vehicle_Inventory_Days,1,0.373
+Brake & Safety Systems,Vehicle_Inventory_Days,2,0.427
+Brake & Safety Systems,Vehicle_Inventory_Days,3,0.463
+Brake & Safety Systems,Vehicle_Inventory_Days,4,0.489
+Brake & Safety Systems,Vehicle_Inventory_Days,5,0.488
+Brake & Safety Systems,Vehicle_Inventory_Days,6,0.474
+Brake & Safety Systems,Vehicle_Inventory_Days,7,0.47
+Brake & Safety Systems,Vehicle_Inventory_Days,8,0.457
+Brake & Safety Systems,Vehicle_Inventory_Days,9,0.442
+Brake & Safety Systems,Vehicle_Inventory_Days,10,0.407
+Brake & Safety Systems,Vehicle_Inventory_Days,11,0.348
+Brake & Safety Systems,Vehicle_Inventory_Days,12,0.285
+Brake & Safety Systems,New_Vehicle_Orders_Index,0,-0.275
+Brake & Safety Systems,New_Vehicle_Orders_Index,1,-0.3
+Brake & Safety Systems,New_Vehicle_Orders_Index,2,-0.327
+Brake & Safety Systems,New_Vehicle_Orders_Index,3,-0.334
+Brake & Safety Systems,New_Vehicle_Orders_Index,4,-0.357
+Brake & Safety Systems,New_Vehicle_Orders_Index,5,-0.382
+Brake & Safety Systems,New_Vehicle_Orders_Index,6,-0.453
+Brake & Safety Systems,New_Vehicle_Orders_Index,7,-0.509
+Brake & Safety Systems,New_Vehicle_Orders_Index,8,-0.527
+Brake & Safety Systems,New_Vehicle_Orders_Index,9,-0.537
+Brake & Safety Systems,New_Vehicle_Orders_Index,10,-0.528
+Brake & Safety Systems,New_Vehicle_Orders_Index,11,-0.519
+Brake & Safety Systems,New_Vehicle_Orders_Index,12,-0.494
+Brake & Safety Systems,Industrial_Util_Rate_Pct,0,-0.259
+Brake & Safety Systems,Industrial_Util_Rate_Pct,1,-0.199
+Brake & Safety Systems,Industrial_Util_Rate_Pct,2,-0.175
+Brake & Safety Systems,Industrial_Util_Rate_Pct,3,-0.158
+Brake & Safety Systems,Industrial_Util_Rate_Pct,4,-0.155
+Brake & Safety Systems,Industrial_Util_Rate_Pct,5,-0.152
+Brake & Safety Systems,Industrial_Util_Rate_Pct,6,-0.18
+Brake & Safety Systems,Industrial_Util_Rate_Pct,7,-0.167
+Brake & Safety Systems,Industrial_Util_Rate_Pct,8,-0.148
+Brake & Safety Systems,Industrial_Util_Rate_Pct,9,-0.099
+Brake & Safety Systems,Industrial_Util_Rate_Pct,10,-0.053
+Brake & Safety Systems,Industrial_Util_Rate_Pct,11,-0.018
+Brake & Safety Systems,Industrial_Util_Rate_Pct,12,0.039
+Brake & Safety Systems,Fuel_Price_Index,0,-0.667
+Brake & Safety Systems,Fuel_Price_Index,1,-0.638
+Brake & Safety Systems,Fuel_Price_Index,2,-0.557
+Brake & Safety Systems,Fuel_Price_Index,3,-0.437
+Brake & Safety Systems,Fuel_Price_Index,4,-0.299
+Brake & Safety Systems,Fuel_Price_Index,5,-0.149
+Brake & Safety Systems,Fuel_Price_Index,6,-0.014
+Brake & Safety Systems,Fuel_Price_Index,7,0.095
+Brake & Safety Systems,Fuel_Price_Index,8,0.186
+Brake & Safety Systems,Fuel_Price_Index,9,0.263
+Brake & Safety Systems,Fuel_Price_Index,10,0.316
+Brake & Safety Systems,Fuel_Price_Index,11,0.353
+Brake & Safety Systems,Fuel_Price_Index,12,0.394
+Brake & Safety Systems,EV_Adoption_Index,0,0.1
+Brake & Safety Systems,EV_Adoption_Index,1,0.116
+Brake & Safety Systems,EV_Adoption_Index,2,0.126
+Brake & Safety Systems,EV_Adoption_Index,3,0.125
+Brake & Safety Systems,EV_Adoption_Index,4,0.106
+Brake & Safety Systems,EV_Adoption_Index,5,0.087
+Brake & Safety Systems,EV_Adoption_Index,6,0.068
+Brake & Safety Systems,EV_Adoption_Index,7,0.042
+Brake & Safety Systems,EV_Adoption_Index,8,0.025
+Brake & Safety Systems,EV_Adoption_Index,9,0.017
+Brake & Safety Systems,EV_Adoption_Index,10,-0.0
+Brake & Safety Systems,EV_Adoption_Index,11,-0.005
+Brake & Safety Systems,EV_Adoption_Index,12,0.004
+Brake & Safety Systems,Raw_Material_Cost_Index,0,-0.641
+Brake & Safety Systems,Raw_Material_Cost_Index,1,-0.656
+Brake & Safety Systems,Raw_Material_Cost_Index,2,-0.668
+Brake & Safety Systems,Raw_Material_Cost_Index,3,-0.654
+Brake & Safety Systems,Raw_Material_Cost_Index,4,-0.639
+Brake & Safety Systems,Raw_Material_Cost_Index,5,-0.596
+Brake & Safety Systems,Raw_Material_Cost_Index,6,-0.57
+Brake & Safety Systems,Raw_Material_Cost_Index,7,-0.544
+Brake & Safety Systems,Raw_Material_Cost_Index,8,-0.503
+Brake & Safety Systems,Raw_Material_Cost_Index,9,-0.431
+Brake & Safety Systems,Raw_Material_Cost_Index,10,-0.339
+Brake & Safety Systems,Raw_Material_Cost_Index,11,-0.231
+Brake & Safety Systems,Raw_Material_Cost_Index,12,-0.098
+Chassis & Structural,ISM_Manufacturing_PMI,0,0.168
+Chassis & Structural,ISM_Manufacturing_PMI,1,0.131
+Chassis & Structural,ISM_Manufacturing_PMI,2,0.055
+Chassis & Structural,ISM_Manufacturing_PMI,3,-0.029
+Chassis & Structural,ISM_Manufacturing_PMI,4,-0.131
+Chassis & Structural,ISM_Manufacturing_PMI,5,-0.224
+Chassis & Structural,ISM_Manufacturing_PMI,6,-0.332
+Chassis & Structural,ISM_Manufacturing_PMI,7,-0.457
+Chassis & Structural,ISM_Manufacturing_PMI,8,-0.539
+Chassis & Structural,ISM_Manufacturing_PMI,9,-0.586
+Chassis & Structural,ISM_Manufacturing_PMI,10,-0.625
+Chassis & Structural,ISM_Manufacturing_PMI,11,-0.666
+Chassis & Structural,ISM_Manufacturing_PMI,12,-0.696
+Chassis & Structural,Auto_Production_YoY_Pct,0,0.37
+Chassis & Structural,Auto_Production_YoY_Pct,1,0.488
+Chassis & Structural,Auto_Production_YoY_Pct,2,0.617
+Chassis & Structural,Auto_Production_YoY_Pct,3,0.747
+Chassis & Structural,Auto_Production_YoY_Pct,4,0.701
+Chassis & Structural,Auto_Production_YoY_Pct,5,0.586
+Chassis & Structural,Auto_Production_YoY_Pct,6,0.461
+Chassis & Structural,Auto_Production_YoY_Pct,7,0.319
+Chassis & Structural,Auto_Production_YoY_Pct,8,0.187
+Chassis & Structural,Auto_Production_YoY_Pct,9,0.057
+Chassis & Structural,Auto_Production_YoY_Pct,10,-0.103
+Chassis & Structural,Auto_Production_YoY_Pct,11,-0.272
+Chassis & Structural,Auto_Production_YoY_Pct,12,-0.422
+Chassis & Structural,Vehicle_Inventory_Days,0,0.482
+Chassis & Structural,Vehicle_Inventory_Days,1,0.56
+Chassis & Structural,Vehicle_Inventory_Days,2,0.632
+Chassis & Structural,Vehicle_Inventory_Days,3,0.663
+Chassis & Structural,Vehicle_Inventory_Days,4,0.666
+Chassis & Structural,Vehicle_Inventory_Days,5,0.638
+Chassis & Structural,Vehicle_Inventory_Days,6,0.582
+Chassis & Structural,Vehicle_Inventory_Days,7,0.551
+Chassis & Structural,Vehicle_Inventory_Days,8,0.531
+Chassis & Structural,Vehicle_Inventory_Days,9,0.528
+Chassis & Structural,Vehicle_Inventory_Days,10,0.516
+Chassis & Structural,Vehicle_Inventory_Days,11,0.482
+Chassis & Structural,Vehicle_Inventory_Days,12,0.447
+Chassis & Structural,New_Vehicle_Orders_Index,0,0.061
+Chassis & Structural,New_Vehicle_Orders_Index,1,0.007
+Chassis & Structural,New_Vehicle_Orders_Index,2,-0.068
+Chassis & Structural,New_Vehicle_Orders_Index,3,-0.14
+Chassis & Structural,New_Vehicle_Orders_Index,4,-0.208
+Chassis & Structural,New_Vehicle_Orders_Index,5,-0.253
+Chassis & Structural,New_Vehicle_Orders_Index,6,-0.37
+Chassis & Structural,New_Vehicle_Orders_Index,7,-0.511
+Chassis & Structural,New_Vehicle_Orders_Index,8,-0.604
+Chassis & Structural,New_Vehicle_Orders_Index,9,-0.656
+Chassis & Structural,New_Vehicle_Orders_Index,10,-0.66
+Chassis & Structural,New_Vehicle_Orders_Index,11,-0.661
+Chassis & Structural,New_Vehicle_Orders_Index,12,-0.658
+Chassis & Structural,Industrial_Util_Rate_Pct,0,-0.259
+Chassis & Structural,Industrial_Util_Rate_Pct,1,-0.233
+Chassis & Structural,Industrial_Util_Rate_Pct,2,-0.233
+Chassis & Structural,Industrial_Util_Rate_Pct,3,-0.245
+Chassis & Structural,Industrial_Util_Rate_Pct,4,-0.256
+Chassis & Structural,Industrial_Util_Rate_Pct,5,-0.243
+Chassis & Structural,Industrial_Util_Rate_Pct,6,-0.333
+Chassis & Structural,Industrial_Util_Rate_Pct,7,-0.372
+Chassis & Structural,Industrial_Util_Rate_Pct,8,-0.379
+Chassis & Structural,Industrial_Util_Rate_Pct,9,-0.343
+Chassis & Structural,Industrial_Util_Rate_Pct,10,-0.277
+Chassis & Structural,Industrial_Util_Rate_Pct,11,-0.232
+Chassis & Structural,Industrial_Util_Rate_Pct,12,-0.137
+Chassis & Structural,Fuel_Price_Index,0,-0.661
+Chassis & Structural,Fuel_Price_Index,1,-0.613
+Chassis & Structural,Fuel_Price_Index,2,-0.539
+Chassis & Structural,Fuel_Price_Index,3,-0.448
+Chassis & Structural,Fuel_Price_Index,4,-0.35
+Chassis & Structural,Fuel_Price_Index,5,-0.231
+Chassis & Structural,Fuel_Price_Index,6,-0.151
+Chassis & Structural,Fuel_Price_Index,7,-0.113
+Chassis & Structural,Fuel_Price_Index,8,-0.086
+Chassis & Structural,Fuel_Price_Index,9,-0.058
+Chassis & Structural,Fuel_Price_Index,10,-0.036
+Chassis & Structural,Fuel_Price_Index,11,-0.008
+Chassis & Structural,Fuel_Price_Index,12,0.038
+Chassis & Structural,EV_Adoption_Index,0,0.154
+Chassis & Structural,EV_Adoption_Index,1,0.17
+Chassis & Structural,EV_Adoption_Index,2,0.181
+Chassis & Structural,EV_Adoption_Index,3,0.185
+Chassis & Structural,EV_Adoption_Index,4,0.193
+Chassis & Structural,EV_Adoption_Index,5,0.194
+Chassis & Structural,EV_Adoption_Index,6,0.188
+Chassis & Structural,EV_Adoption_Index,7,0.176
+Chassis & Structural,EV_Adoption_Index,8,0.183
+Chassis & Structural,EV_Adoption_Index,9,0.194
+Chassis & Structural,EV_Adoption_Index,10,0.19
+Chassis & Structural,EV_Adoption_Index,11,0.206
+Chassis & Structural,EV_Adoption_Index,12,0.226
+Chassis & Structural,Raw_Material_Cost_Index,0,-0.44
+Chassis & Structural,Raw_Material_Cost_Index,1,-0.513
+Chassis & Structural,Raw_Material_Cost_Index,2,-0.586
+Chassis & Structural,Raw_Material_Cost_Index,3,-0.611
+Chassis & Structural,Raw_Material_Cost_Index,4,-0.649
+Chassis & Structural,Raw_Material_Cost_Index,5,-0.668
+Chassis & Structural,Raw_Material_Cost_Index,6,-0.694
+Chassis & Structural,Raw_Material_Cost_Index,7,-0.704
+Chassis & Structural,Raw_Material_Cost_Index,8,-0.678
+Chassis & Structural,Raw_Material_Cost_Index,9,-0.65
+Chassis & Structural,Raw_Material_Cost_Index,10,-0.585
+Chassis & Structural,Raw_Material_Cost_Index,11,-0.488
+Chassis & Structural,Raw_Material_Cost_Index,12,-0.331
+Electrical Assemblies,ISM_Manufacturing_PMI,0,0.748
+Electrical Assemblies,ISM_Manufacturing_PMI,1,0.82
+Electrical Assemblies,ISM_Manufacturing_PMI,2,0.843
+Electrical Assemblies,ISM_Manufacturing_PMI,3,0.834
+Electrical Assemblies,ISM_Manufacturing_PMI,4,0.783
+Electrical Assemblies,ISM_Manufacturing_PMI,5,0.71
+Electrical Assemblies,ISM_Manufacturing_PMI,6,0.603
+Electrical Assemblies,ISM_Manufacturing_PMI,7,0.452
+Electrical Assemblies,ISM_Manufacturing_PMI,8,0.31
+Electrical Assemblies,ISM_Manufacturing_PMI,9,0.197
+Electrical Assemblies,ISM_Manufacturing_PMI,10,0.086
+Electrical Assemblies,ISM_Manufacturing_PMI,11,-0.033
+Electrical Assemblies,ISM_Manufacturing_PMI,12,-0.149
+Electrical Assemblies,Auto_Production_YoY_Pct,0,-0.397
+Electrical Assemblies,Auto_Production_YoY_Pct,1,-0.321
+Electrical Assemblies,Auto_Production_YoY_Pct,2,-0.197
+Electrical Assemblies,Auto_Production_YoY_Pct,3,0.085
+Electrical Assemblies,Auto_Production_YoY_Pct,4,0.384
+Electrical Assemblies,Auto_Production_YoY_Pct,5,0.486
+Electrical Assemblies,Auto_Production_YoY_Pct,6,0.472
+Electrical Assemblies,Auto_Production_YoY_Pct,7,0.42
+Electrical Assemblies,Auto_Production_YoY_Pct,8,0.372
+Electrical Assemblies,Auto_Production_YoY_Pct,9,0.325
+Electrical Assemblies,Auto_Production_YoY_Pct,10,0.268
+Electrical Assemblies,Auto_Production_YoY_Pct,11,0.177
+Electrical Assemblies,Auto_Production_YoY_Pct,12,0.074
+Electrical Assemblies,Vehicle_Inventory_Days,0,-0.305
+Electrical Assemblies,Vehicle_Inventory_Days,1,-0.192
+Electrical Assemblies,Vehicle_Inventory_Days,2,-0.065
+Electrical Assemblies,Vehicle_Inventory_Days,3,0.036
+Electrical Assemblies,Vehicle_Inventory_Days,4,0.116
+Electrical Assemblies,Vehicle_Inventory_Days,5,0.145
+Electrical Assemblies,Vehicle_Inventory_Days,6,0.125
+Electrical Assemblies,Vehicle_Inventory_Days,7,0.12
+Electrical Assemblies,Vehicle_Inventory_Days,8,0.14
+Electrical Assemblies,Vehicle_Inventory_Days,9,0.17
+Electrical Assemblies,Vehicle_Inventory_Days,10,0.196
+Electrical Assemblies,Vehicle_Inventory_Days,11,0.202
+Electrical Assemblies,Vehicle_Inventory_Days,12,0.197
+Electrical Assemblies,New_Vehicle_Orders_Index,0,0.681
+Electrical Assemblies,New_Vehicle_Orders_Index,1,0.801
+Electrical Assemblies,New_Vehicle_Orders_Index,2,0.854
+Electrical Assemblies,New_Vehicle_Orders_Index,3,0.85
+Electrical Assemblies,New_Vehicle_Orders_Index,4,0.795
+Electrical Assemblies,New_Vehicle_Orders_Index,5,0.732
+Electrical Assemblies,New_Vehicle_Orders_Index,6,0.619
+Electrical Assemblies,New_Vehicle_Orders_Index,7,0.436
+Electrical Assemblies,New_Vehicle_Orders_Index,8,0.261
+Electrical Assemblies,New_Vehicle_Orders_Index,9,0.11
+Electrical Assemblies,New_Vehicle_Orders_Index,10,-0.009
+Electrical Assemblies,New_Vehicle_Orders_Index,11,-0.12
+Electrical Assemblies,New_Vehicle_Orders_Index,12,-0.26
+Electrical Assemblies,Industrial_Util_Rate_Pct,0,0.624
+Electrical Assemblies,Industrial_Util_Rate_Pct,1,0.621
+Electrical Assemblies,Industrial_Util_Rate_Pct,2,0.583
+Electrical Assemblies,Industrial_Util_Rate_Pct,3,0.497
+Electrical Assemblies,Industrial_Util_Rate_Pct,4,0.401
+Electrical Assemblies,Industrial_Util_Rate_Pct,5,0.326
+Electrical Assemblies,Industrial_Util_Rate_Pct,6,0.086
+Electrical Assemblies,Industrial_Util_Rate_Pct,7,-0.153
+Electrical Assemblies,Industrial_Util_Rate_Pct,8,-0.347
+Electrical Assemblies,Industrial_Util_Rate_Pct,9,-0.491
+Electrical Assemblies,Industrial_Util_Rate_Pct,10,-0.583
+Electrical Assemblies,Industrial_Util_Rate_Pct,11,-0.67
+Electrical Assemblies,Industrial_Util_Rate_Pct,12,-0.727
+Electrical Assemblies,Fuel_Price_Index,0,-0.075
+Electrical Assemblies,Fuel_Price_Index,1,-0.082
+Electrical Assemblies,Fuel_Price_Index,2,-0.07
+Electrical Assemblies,Fuel_Price_Index,3,-0.047
+Electrical Assemblies,Fuel_Price_Index,4,-0.025
+Electrical Assemblies,Fuel_Price_Index,5,0.006
+Electrical Assemblies,Fuel_Price_Index,6,-0.009
+Electrical Assemblies,Fuel_Price_Index,7,-0.08
+Electrical Assemblies,Fuel_Price_Index,8,-0.171
+Electrical Assemblies,Fuel_Price_Index,9,-0.278
+Electrical Assemblies,Fuel_Price_Index,10,-0.374
+Electrical Assemblies,Fuel_Price_Index,11,-0.463
+Electrical Assemblies,Fuel_Price_Index,12,-0.528
+Electrical Assemblies,EV_Adoption_Index,0,0.224
+Electrical Assemblies,EV_Adoption_Index,1,0.196
+Electrical Assemblies,EV_Adoption_Index,2,0.16
+Electrical Assemblies,EV_Adoption_Index,3,0.127
+Electrical Assemblies,EV_Adoption_Index,4,0.099
+Electrical Assemblies,EV_Adoption_Index,5,0.07
+Electrical Assemblies,EV_Adoption_Index,6,0.033
+Electrical Assemblies,EV_Adoption_Index,7,-0.006
+Electrical Assemblies,EV_Adoption_Index,8,-0.033
+Electrical Assemblies,EV_Adoption_Index,9,-0.043
+Electrical Assemblies,EV_Adoption_Index,10,-0.056
+Electrical Assemblies,EV_Adoption_Index,11,-0.061
+Electrical Assemblies,EV_Adoption_Index,12,-0.061
+Electrical Assemblies,Raw_Material_Cost_Index,0,0.456
+Electrical Assemblies,Raw_Material_Cost_Index,1,0.46
+Electrical Assemblies,Raw_Material_Cost_Index,2,0.449
+Electrical Assemblies,Raw_Material_Cost_Index,3,0.439
+Electrical Assemblies,Raw_Material_Cost_Index,4,0.391
+Electrical Assemblies,Raw_Material_Cost_Index,5,0.324
+Electrical Assemblies,Raw_Material_Cost_Index,6,0.232
+Electrical Assemblies,Raw_Material_Cost_Index,7,0.131
+Electrical Assemblies,Raw_Material_Cost_Index,8,0.016
+Electrical Assemblies,Raw_Material_Cost_Index,9,-0.087
+Electrical Assemblies,Raw_Material_Cost_Index,10,-0.188
+Electrical Assemblies,Raw_Material_Cost_Index,11,-0.254
+Electrical Assemblies,Raw_Material_Cost_Index,12,-0.296
+Hydraulic Systems,ISM_Manufacturing_PMI,0,0.745
+Hydraulic Systems,ISM_Manufacturing_PMI,1,0.844
+Hydraulic Systems,ISM_Manufacturing_PMI,2,0.898
+Hydraulic Systems,ISM_Manufacturing_PMI,3,0.899
+Hydraulic Systems,ISM_Manufacturing_PMI,4,0.854
+Hydraulic Systems,ISM_Manufacturing_PMI,5,0.784
+Hydraulic Systems,ISM_Manufacturing_PMI,6,0.7
+Hydraulic Systems,ISM_Manufacturing_PMI,7,0.589
+Hydraulic Systems,ISM_Manufacturing_PMI,8,0.484
+Hydraulic Systems,ISM_Manufacturing_PMI,9,0.388
+Hydraulic Systems,ISM_Manufacturing_PMI,10,0.287
+Hydraulic Systems,ISM_Manufacturing_PMI,11,0.167
+Hydraulic Systems,ISM_Manufacturing_PMI,12,0.047
+Hydraulic Systems,Auto_Production_YoY_Pct,0,-0.371
+Hydraulic Systems,Auto_Production_YoY_Pct,1,-0.335
+Hydraulic Systems,Auto_Production_YoY_Pct,2,-0.261
+Hydraulic Systems,Auto_Production_YoY_Pct,3,-0.067
+Hydraulic Systems,Auto_Production_YoY_Pct,4,0.163
+Hydraulic Systems,Auto_Production_YoY_Pct,5,0.248
+Hydraulic Systems,Auto_Production_YoY_Pct,6,0.26
+Hydraulic Systems,Auto_Production_YoY_Pct,7,0.264
+Hydraulic Systems,Auto_Production_YoY_Pct,8,0.293
+Hydraulic Systems,Auto_Production_YoY_Pct,9,0.299
+Hydraulic Systems,Auto_Production_YoY_Pct,10,0.281
+Hydraulic Systems,Auto_Production_YoY_Pct,11,0.254
+Hydraulic Systems,Auto_Production_YoY_Pct,12,0.2
+Hydraulic Systems,Vehicle_Inventory_Days,0,-0.431
+Hydraulic Systems,Vehicle_Inventory_Days,1,-0.316
+Hydraulic Systems,Vehicle_Inventory_Days,2,-0.203
+Hydraulic Systems,Vehicle_Inventory_Days,3,-0.103
+Hydraulic Systems,Vehicle_Inventory_Days,4,-0.019
+Hydraulic Systems,Vehicle_Inventory_Days,5,0.031
+Hydraulic Systems,Vehicle_Inventory_Days,6,0.049
+Hydraulic Systems,Vehicle_Inventory_Days,7,0.073
+Hydraulic Systems,Vehicle_Inventory_Days,8,0.104
+Hydraulic Systems,Vehicle_Inventory_Days,9,0.139
+Hydraulic Systems,Vehicle_Inventory_Days,10,0.171
+Hydraulic Systems,Vehicle_Inventory_Days,11,0.189
+Hydraulic Systems,Vehicle_Inventory_Days,12,0.201
+Hydraulic Systems,New_Vehicle_Orders_Index,0,0.602
+Hydraulic Systems,New_Vehicle_Orders_Index,1,0.733
+Hydraulic Systems,New_Vehicle_Orders_Index,2,0.806
+Hydraulic Systems,New_Vehicle_Orders_Index,3,0.823
+Hydraulic Systems,New_Vehicle_Orders_Index,4,0.788
+Hydraulic Systems,New_Vehicle_Orders_Index,5,0.732
+Hydraulic Systems,New_Vehicle_Orders_Index,6,0.659
+Hydraulic Systems,New_Vehicle_Orders_Index,7,0.538
+Hydraulic Systems,New_Vehicle_Orders_Index,8,0.419
+Hydraulic Systems,New_Vehicle_Orders_Index,9,0.311
+Hydraulic Systems,New_Vehicle_Orders_Index,10,0.212
+Hydraulic Systems,New_Vehicle_Orders_Index,11,0.095
+Hydraulic Systems,New_Vehicle_Orders_Index,12,-0.043
+Hydraulic Systems,Industrial_Util_Rate_Pct,0,0.686
+Hydraulic Systems,Industrial_Util_Rate_Pct,1,0.69
+Hydraulic Systems,Industrial_Util_Rate_Pct,2,0.646
+Hydraulic Systems,Industrial_Util_Rate_Pct,3,0.566
+Hydraulic Systems,Industrial_Util_Rate_Pct,4,0.464
+Hydraulic Systems,Industrial_Util_Rate_Pct,5,0.37
+Hydraulic Systems,Industrial_Util_Rate_Pct,6,0.168
+Hydraulic Systems,Industrial_Util_Rate_Pct,7,-0.034
+Hydraulic Systems,Industrial_Util_Rate_Pct,8,-0.204
+Hydraulic Systems,Industrial_Util_Rate_Pct,9,-0.347
+Hydraulic Systems,Industrial_Util_Rate_Pct,10,-0.468
+Hydraulic Systems,Industrial_Util_Rate_Pct,11,-0.584
+Hydraulic Systems,Industrial_Util_Rate_Pct,12,-0.663
+Hydraulic Systems,Fuel_Price_Index,0,0.101
+Hydraulic Systems,Fuel_Price_Index,1,0.073
+Hydraulic Systems,Fuel_Price_Index,2,0.058
+Hydraulic Systems,Fuel_Price_Index,3,0.047
+Hydraulic Systems,Fuel_Price_Index,4,0.034
+Hydraulic Systems,Fuel_Price_Index,5,0.029
+Hydraulic Systems,Fuel_Price_Index,6,-0.016
+Hydraulic Systems,Fuel_Price_Index,7,-0.1
+Hydraulic Systems,Fuel_Price_Index,8,-0.204
+Hydraulic Systems,Fuel_Price_Index,9,-0.316
+Hydraulic Systems,Fuel_Price_Index,10,-0.424
+Hydraulic Systems,Fuel_Price_Index,11,-0.532
+Hydraulic Systems,Fuel_Price_Index,12,-0.619
+Hydraulic Systems,EV_Adoption_Index,0,0.176
+Hydraulic Systems,EV_Adoption_Index,1,0.157
+Hydraulic Systems,EV_Adoption_Index,2,0.127
+Hydraulic Systems,EV_Adoption_Index,3,0.1
+Hydraulic Systems,EV_Adoption_Index,4,0.076
+Hydraulic Systems,EV_Adoption_Index,5,0.05
+Hydraulic Systems,EV_Adoption_Index,6,0.017
+Hydraulic Systems,EV_Adoption_Index,7,-0.015
+Hydraulic Systems,EV_Adoption_Index,8,-0.036
+Hydraulic Systems,EV_Adoption_Index,9,-0.045
+Hydraulic Systems,EV_Adoption_Index,10,-0.058
+Hydraulic Systems,EV_Adoption_Index,11,-0.059
+Hydraulic Systems,EV_Adoption_Index,12,-0.056
+Hydraulic Systems,Raw_Material_Cost_Index,0,0.459
+Hydraulic Systems,Raw_Material_Cost_Index,1,0.5
+Hydraulic Systems,Raw_Material_Cost_Index,2,0.521
+Hydraulic Systems,Raw_Material_Cost_Index,3,0.524
+Hydraulic Systems,Raw_Material_Cost_Index,4,0.504
+Hydraulic Systems,Raw_Material_Cost_Index,5,0.453
+Hydraulic Systems,Raw_Material_Cost_Index,6,0.383
+Hydraulic Systems,Raw_Material_Cost_Index,7,0.298
+Hydraulic Systems,Raw_Material_Cost_Index,8,0.202
+Hydraulic Systems,Raw_Material_Cost_Index,9,0.086
+Hydraulic Systems,Raw_Material_Cost_Index,10,-0.02
+Hydraulic Systems,Raw_Material_Cost_Index,11,-0.122
+Hydraulic Systems,Raw_Material_Cost_Index,12,-0.195
+Powertrain Components,ISM_Manufacturing_PMI,0,0.384
+Powertrain Components,ISM_Manufacturing_PMI,1,0.441
+Powertrain Components,ISM_Manufacturing_PMI,2,0.451
+Powertrain Components,ISM_Manufacturing_PMI,3,0.486
+Powertrain Components,ISM_Manufacturing_PMI,4,0.474
+Powertrain Components,ISM_Manufacturing_PMI,5,0.432
+Powertrain Components,ISM_Manufacturing_PMI,6,0.314
+Powertrain Components,ISM_Manufacturing_PMI,7,0.154
+Powertrain Components,ISM_Manufacturing_PMI,8,0.042
+Powertrain Components,ISM_Manufacturing_PMI,9,-0.019
+Powertrain Components,ISM_Manufacturing_PMI,10,-0.086
+Powertrain Components,ISM_Manufacturing_PMI,11,-0.157
+Powertrain Components,ISM_Manufacturing_PMI,12,-0.215
+Powertrain Components,Auto_Production_YoY_Pct,0,-0.319
+Powertrain Components,Auto_Production_YoY_Pct,1,-0.2
+Powertrain Components,Auto_Production_YoY_Pct,2,-0.029
+Powertrain Components,Auto_Production_YoY_Pct,3,0.33
+Powertrain Components,Auto_Production_YoY_Pct,4,0.619
+Powertrain Components,Auto_Production_YoY_Pct,5,0.598
+Powertrain Components,Auto_Production_YoY_Pct,6,0.486
+Powertrain Components,Auto_Production_YoY_Pct,7,0.364
+Powertrain Components,Auto_Production_YoY_Pct,8,0.273
+Powertrain Components,Auto_Production_YoY_Pct,9,0.155
+Powertrain Components,Auto_Production_YoY_Pct,10,0.024
+Powertrain Components,Auto_Production_YoY_Pct,11,-0.107
+Powertrain Components,Auto_Production_YoY_Pct,12,-0.243
+Powertrain Components,Vehicle_Inventory_Days,0,-0.163
+Powertrain Components,Vehicle_Inventory_Days,1,-0.077
+Powertrain Components,Vehicle_Inventory_Days,2,0.013
+Powertrain Components,Vehicle_Inventory_Days,3,0.066
+Powertrain Components,Vehicle_Inventory_Days,4,0.11
+Powertrain Components,Vehicle_Inventory_Days,5,0.085
+Powertrain Components,Vehicle_Inventory_Days,6,0.016
+Powertrain Components,Vehicle_Inventory_Days,7,-0.012
+Powertrain Components,Vehicle_Inventory_Days,8,-0.008
+Powertrain Components,Vehicle_Inventory_Days,9,0.005
+Powertrain Components,Vehicle_Inventory_Days,10,0.013
+Powertrain Components,Vehicle_Inventory_Days,11,-0.009
+Powertrain Components,Vehicle_Inventory_Days,12,-0.033
+Powertrain Components,New_Vehicle_Orders_Index,0,0.453
+Powertrain Components,New_Vehicle_Orders_Index,1,0.546
+Powertrain Components,New_Vehicle_Orders_Index,2,0.577
+Powertrain Components,New_Vehicle_Orders_Index,3,0.588
+Powertrain Components,New_Vehicle_Orders_Index,4,0.585
+Powertrain Components,New_Vehicle_Orders_Index,5,0.562
+Powertrain Components,New_Vehicle_Orders_Index,6,0.401
+Powertrain Components,New_Vehicle_Orders_Index,7,0.17
+Powertrain Components,New_Vehicle_Orders_Index,8,0.015
+Powertrain Components,New_Vehicle_Orders_Index,9,-0.091
+Powertrain Components,New_Vehicle_Orders_Index,10,-0.162
+Powertrain Components,New_Vehicle_Orders_Index,11,-0.234
+Powertrain Components,New_Vehicle_Orders_Index,12,-0.331
+Powertrain Components,Industrial_Util_Rate_Pct,0,0.481
+Powertrain Components,Industrial_Util_Rate_Pct,1,0.506
+Powertrain Components,Industrial_Util_Rate_Pct,2,0.502
+Powertrain Components,Industrial_Util_Rate_Pct,3,0.444
+Powertrain Components,Industrial_Util_Rate_Pct,4,0.401
+Powertrain Components,Industrial_Util_Rate_Pct,5,0.37
+Powertrain Components,Industrial_Util_Rate_Pct,6,0.061
+Powertrain Components,Industrial_Util_Rate_Pct,7,-0.144
+Powertrain Components,Industrial_Util_Rate_Pct,8,-0.298
+Powertrain Components,Industrial_Util_Rate_Pct,9,-0.38
+Powertrain Components,Industrial_Util_Rate_Pct,10,-0.436
+Powertrain Components,Industrial_Util_Rate_Pct,11,-0.483
+Powertrain Components,Industrial_Util_Rate_Pct,12,-0.489
+Powertrain Components,Fuel_Price_Index,0,-0.136
+Powertrain Components,Fuel_Price_Index,1,-0.088
+Powertrain Components,Fuel_Price_Index,2,-0.021
+Powertrain Components,Fuel_Price_Index,3,0.057
+Powertrain Components,Fuel_Price_Index,4,0.136
+Powertrain Components,Fuel_Price_Index,5,0.23
+Powertrain Components,Fuel_Price_Index,6,0.244
+Powertrain Components,Fuel_Price_Index,7,0.207
+Powertrain Components,Fuel_Price_Index,8,0.154
+Powertrain Components,Fuel_Price_Index,9,0.071
+Powertrain Components,Fuel_Price_Index,10,-0.007
+Powertrain Components,Fuel_Price_Index,11,-0.097
+Powertrain Components,Fuel_Price_Index,12,-0.165
+Powertrain Components,EV_Adoption_Index,0,0.243
+Powertrain Components,EV_Adoption_Index,1,0.205
+Powertrain Components,EV_Adoption_Index,2,0.161
+Powertrain Components,EV_Adoption_Index,3,0.129
+Powertrain Components,EV_Adoption_Index,4,0.104
+Powertrain Components,EV_Adoption_Index,5,0.066
+Powertrain Components,EV_Adoption_Index,6,0.014
+Powertrain Components,EV_Adoption_Index,7,-0.034
+Powertrain Components,EV_Adoption_Index,8,-0.064
+Powertrain Components,EV_Adoption_Index,9,-0.082
+Powertrain Components,EV_Adoption_Index,10,-0.113
+Powertrain Components,EV_Adoption_Index,11,-0.135
+Powertrain Components,EV_Adoption_Index,12,-0.14
+Powertrain Components,Raw_Material_Cost_Index,0,0.204
+Powertrain Components,Raw_Material_Cost_Index,1,0.222
+Powertrain Components,Raw_Material_Cost_Index,2,0.212
+Powertrain Components,Raw_Material_Cost_Index,3,0.208
+Powertrain Components,Raw_Material_Cost_Index,4,0.17
+Powertrain Components,Raw_Material_Cost_Index,5,0.125
+Powertrain Components,Raw_Material_Cost_Index,6,0.079
+Powertrain Components,Raw_Material_Cost_Index,7,0.031
+Powertrain Components,Raw_Material_Cost_Index,8,-0.037
+Powertrain Components,Raw_Material_Cost_Index,9,-0.1
+Powertrain Components,Raw_Material_Cost_Index,10,-0.11
+Powertrain Components,Raw_Material_Cost_Index,11,-0.1
+Powertrain Components,Raw_Material_Cost_Index,12,-0.055
+Precision Machined Parts,ISM_Manufacturing_PMI,0,0.45
+Precision Machined Parts,ISM_Manufacturing_PMI,1,0.517
+Precision Machined Parts,ISM_Manufacturing_PMI,2,0.529
+Precision Machined Parts,ISM_Manufacturing_PMI,3,0.512
+Precision Machined Parts,ISM_Manufacturing_PMI,4,0.44
+Precision Machined Parts,ISM_Manufacturing_PMI,5,0.362
+Precision Machined Parts,ISM_Manufacturing_PMI,6,0.245
+Precision Machined Parts,ISM_Manufacturing_PMI,7,0.117
+Precision Machined Parts,ISM_Manufacturing_PMI,8,0.031
+Precision Machined Parts,ISM_Manufacturing_PMI,9,-0.017
+Precision Machined Parts,ISM_Manufacturing_PMI,10,-0.079
+Precision Machined Parts,ISM_Manufacturing_PMI,11,-0.157
+Precision Machined Parts,ISM_Manufacturing_PMI,12,-0.214
+Precision Machined Parts,Auto_Production_YoY_Pct,0,-0.002
+Precision Machined Parts,Auto_Production_YoY_Pct,1,0.073
+Precision Machined Parts,Auto_Production_YoY_Pct,2,0.174
+Precision Machined Parts,Auto_Production_YoY_Pct,3,0.328
+Precision Machined Parts,Auto_Production_YoY_Pct,4,0.411
+Precision Machined Parts,Auto_Production_YoY_Pct,5,0.337
+Precision Machined Parts,Auto_Production_YoY_Pct,6,0.225
+Precision Machined Parts,Auto_Production_YoY_Pct,7,0.14
+Precision Machined Parts,Auto_Production_YoY_Pct,8,0.096
+Precision Machined Parts,Auto_Production_YoY_Pct,9,0.03
+Precision Machined Parts,Auto_Production_YoY_Pct,10,-0.018
+Precision Machined Parts,Auto_Production_YoY_Pct,11,-0.08
+Precision Machined Parts,Auto_Production_YoY_Pct,12,-0.178
+Precision Machined Parts,Vehicle_Inventory_Days,0,-0.075
+Precision Machined Parts,Vehicle_Inventory_Days,1,0.018
+Precision Machined Parts,Vehicle_Inventory_Days,2,0.12
+Precision Machined Parts,Vehicle_Inventory_Days,3,0.187
+Precision Machined Parts,Vehicle_Inventory_Days,4,0.238
+Precision Machined Parts,Vehicle_Inventory_Days,5,0.251
+Precision Machined Parts,Vehicle_Inventory_Days,6,0.233
+Precision Machined Parts,Vehicle_Inventory_Days,7,0.227
+Precision Machined Parts,Vehicle_Inventory_Days,8,0.243
+Precision Machined Parts,Vehicle_Inventory_Days,9,0.258
+Precision Machined Parts,Vehicle_Inventory_Days,10,0.245
+Precision Machined Parts,Vehicle_Inventory_Days,11,0.218
+Precision Machined Parts,Vehicle_Inventory_Days,12,0.183
+Precision Machined Parts,New_Vehicle_Orders_Index,0,0.261
+Precision Machined Parts,New_Vehicle_Orders_Index,1,0.358
+Precision Machined Parts,New_Vehicle_Orders_Index,2,0.404
+Precision Machined Parts,New_Vehicle_Orders_Index,3,0.425
+Precision Machined Parts,New_Vehicle_Orders_Index,4,0.405
+Precision Machined Parts,New_Vehicle_Orders_Index,5,0.371
+Precision Machined Parts,New_Vehicle_Orders_Index,6,0.256
+Precision Machined Parts,New_Vehicle_Orders_Index,7,0.117
+Precision Machined Parts,New_Vehicle_Orders_Index,8,0.037
+Precision Machined Parts,New_Vehicle_Orders_Index,9,-0.009
+Precision Machined Parts,New_Vehicle_Orders_Index,10,-0.054
+Precision Machined Parts,New_Vehicle_Orders_Index,11,-0.108
+Precision Machined Parts,New_Vehicle_Orders_Index,12,-0.171
+Precision Machined Parts,Industrial_Util_Rate_Pct,0,0.52
+Precision Machined Parts,Industrial_Util_Rate_Pct,1,0.575
+Precision Machined Parts,Industrial_Util_Rate_Pct,2,0.568
+Precision Machined Parts,Industrial_Util_Rate_Pct,3,0.491
+Precision Machined Parts,Industrial_Util_Rate_Pct,4,0.413
+Precision Machined Parts,Industrial_Util_Rate_Pct,5,0.337
+Precision Machined Parts,Industrial_Util_Rate_Pct,6,0.117
+Precision Machined Parts,Industrial_Util_Rate_Pct,7,-0.057
+Precision Machined Parts,Industrial_Util_Rate_Pct,8,-0.167
+Precision Machined Parts,Industrial_Util_Rate_Pct,9,-0.218
+Precision Machined Parts,Industrial_Util_Rate_Pct,10,-0.292
+Precision Machined Parts,Industrial_Util_Rate_Pct,11,-0.351
+Precision Machined Parts,Industrial_Util_Rate_Pct,12,-0.358
+Precision Machined Parts,Fuel_Price_Index,0,-0.124
+Precision Machined Parts,Fuel_Price_Index,1,-0.096
+Precision Machined Parts,Fuel_Price_Index,2,-0.042
+Precision Machined Parts,Fuel_Price_Index,3,0.01
+Precision Machined Parts,Fuel_Price_Index,4,0.07
+Precision Machined Parts,Fuel_Price_Index,5,0.141
+Precision Machined Parts,Fuel_Price_Index,6,0.155
+Precision Machined Parts,Fuel_Price_Index,7,0.126
+Precision Machined Parts,Fuel_Price_Index,8,0.088
+Precision Machined Parts,Fuel_Price_Index,9,0.023
+Precision Machined Parts,Fuel_Price_Index,10,-0.064
+Precision Machined Parts,Fuel_Price_Index,11,-0.149
+Precision Machined Parts,Fuel_Price_Index,12,-0.202
+Precision Machined Parts,EV_Adoption_Index,0,0.368
+Precision Machined Parts,EV_Adoption_Index,1,0.352
+Precision Machined Parts,EV_Adoption_Index,2,0.323
+Precision Machined Parts,EV_Adoption_Index,3,0.293
+Precision Machined Parts,EV_Adoption_Index,4,0.254
+Precision Machined Parts,EV_Adoption_Index,5,0.211
+Precision Machined Parts,EV_Adoption_Index,6,0.16
+Precision Machined Parts,EV_Adoption_Index,7,0.107
+Precision Machined Parts,EV_Adoption_Index,8,0.07
+Precision Machined Parts,EV_Adoption_Index,9,0.047
+Precision Machined Parts,EV_Adoption_Index,10,0.025
+Precision Machined Parts,EV_Adoption_Index,11,0.017
+Precision Machined Parts,EV_Adoption_Index,12,0.014
+Precision Machined Parts,Raw_Material_Cost_Index,0,-0.091
+Precision Machined Parts,Raw_Material_Cost_Index,1,-0.026
+Precision Machined Parts,Raw_Material_Cost_Index,2,-0.005
+Precision Machined Parts,Raw_Material_Cost_Index,3,0.03
+Precision Machined Parts,Raw_Material_Cost_Index,4,0.052
+Precision Machined Parts,Raw_Material_Cost_Index,5,0.061
+Precision Machined Parts,Raw_Material_Cost_Index,6,0.056
+Precision Machined Parts,Raw_Material_Cost_Index,7,0.043
+Precision Machined Parts,Raw_Material_Cost_Index,8,0.011
+Precision Machined Parts,Raw_Material_Cost_Index,9,-0.02
+Precision Machined Parts,Raw_Material_Cost_Index,10,-0.022
+Precision Machined Parts,Raw_Material_Cost_Index,11,-0.013
+Precision Machined Parts,Raw_Material_Cost_Index,12,0.004
+Thermal Management,ISM_Manufacturing_PMI,0,0.53
+Thermal Management,ISM_Manufacturing_PMI,1,0.483
+Thermal Management,ISM_Manufacturing_PMI,2,0.396
+Thermal Management,ISM_Manufacturing_PMI,3,0.267
+Thermal Management,ISM_Manufacturing_PMI,4,0.107
+Thermal Management,ISM_Manufacturing_PMI,5,-0.034
+Thermal Management,ISM_Manufacturing_PMI,6,-0.169
+Thermal Management,ISM_Manufacturing_PMI,7,-0.303
+Thermal Management,ISM_Manufacturing_PMI,8,-0.406
+Thermal Management,ISM_Manufacturing_PMI,9,-0.478
+Thermal Management,ISM_Manufacturing_PMI,10,-0.556
+Thermal Management,ISM_Manufacturing_PMI,11,-0.639
+Thermal Management,ISM_Manufacturing_PMI,12,-0.716
+Thermal Management,Auto_Production_YoY_Pct,0,0.385
+Thermal Management,Auto_Production_YoY_Pct,1,0.503
+Thermal Management,Auto_Production_YoY_Pct,2,0.62
+Thermal Management,Auto_Production_YoY_Pct,3,0.693
+Thermal Management,Auto_Production_YoY_Pct,4,0.613
+Thermal Management,Auto_Production_YoY_Pct,5,0.501
+Thermal Management,Auto_Production_YoY_Pct,6,0.397
+Thermal Management,Auto_Production_YoY_Pct,7,0.319
+Thermal Management,Auto_Production_YoY_Pct,8,0.248
+Thermal Management,Auto_Production_YoY_Pct,9,0.152
+Thermal Management,Auto_Production_YoY_Pct,10,0.044
+Thermal Management,Auto_Production_YoY_Pct,11,-0.093
+Thermal Management,Auto_Production_YoY_Pct,12,-0.224
+Thermal Management,Vehicle_Inventory_Days,0,0.347
+Thermal Management,Vehicle_Inventory_Days,1,0.462
+Thermal Management,Vehicle_Inventory_Days,2,0.573
+Thermal Management,Vehicle_Inventory_Days,3,0.656
+Thermal Management,Vehicle_Inventory_Days,4,0.714
+Thermal Management,Vehicle_Inventory_Days,5,0.742
+Thermal Management,Vehicle_Inventory_Days,6,0.745
+Thermal Management,Vehicle_Inventory_Days,7,0.748
+Thermal Management,Vehicle_Inventory_Days,8,0.76
+Thermal Management,Vehicle_Inventory_Days,9,0.772
+Thermal Management,Vehicle_Inventory_Days,10,0.769
+Thermal Management,Vehicle_Inventory_Days,11,0.74
+Thermal Management,Vehicle_Inventory_Days,12,0.703
+Thermal Management,New_Vehicle_Orders_Index,0,0.267
+Thermal Management,New_Vehicle_Orders_Index,1,0.221
+Thermal Management,New_Vehicle_Orders_Index,2,0.149
+Thermal Management,New_Vehicle_Orders_Index,3,0.066
+Thermal Management,New_Vehicle_Orders_Index,4,-0.039
+Thermal Management,New_Vehicle_Orders_Index,5,-0.124
+Thermal Management,New_Vehicle_Orders_Index,6,-0.254
+Thermal Management,New_Vehicle_Orders_Index,7,-0.391
+Thermal Management,New_Vehicle_Orders_Index,8,-0.48
+Thermal Management,New_Vehicle_Orders_Index,9,-0.542
+Thermal Management,New_Vehicle_Orders_Index,10,-0.589
+Thermal Management,New_Vehicle_Orders_Index,11,-0.638
+Thermal Management,New_Vehicle_Orders_Index,12,-0.683
+Thermal Management,Industrial_Util_Rate_Pct,0,-0.073
+Thermal Management,Industrial_Util_Rate_Pct,1,-0.091
+Thermal Management,Industrial_Util_Rate_Pct,2,-0.122
+Thermal Management,Industrial_Util_Rate_Pct,3,-0.192
+Thermal Management,Industrial_Util_Rate_Pct,4,-0.258
+Thermal Management,Industrial_Util_Rate_Pct,5,-0.299
+Thermal Management,Industrial_Util_Rate_Pct,6,-0.406
+Thermal Management,Industrial_Util_Rate_Pct,7,-0.48
+Thermal Management,Industrial_Util_Rate_Pct,8,-0.504
+Thermal Management,Industrial_Util_Rate_Pct,9,-0.492
+Thermal Management,Industrial_Util_Rate_Pct,10,-0.466
+Thermal Management,Industrial_Util_Rate_Pct,11,-0.449
+Thermal Management,Industrial_Util_Rate_Pct,12,-0.389
+Thermal Management,Fuel_Price_Index,0,-0.699
+Thermal Management,Fuel_Price_Index,1,-0.701
+Thermal Management,Fuel_Price_Index,2,-0.668
+Thermal Management,Fuel_Price_Index,3,-0.613
+Thermal Management,Fuel_Price_Index,4,-0.544
+Thermal Management,Fuel_Price_Index,5,-0.459
+Thermal Management,Fuel_Price_Index,6,-0.402
+Thermal Management,Fuel_Price_Index,7,-0.38
+Thermal Management,Fuel_Price_Index,8,-0.36
+Thermal Management,Fuel_Price_Index,9,-0.331
+Thermal Management,Fuel_Price_Index,10,-0.314
+Thermal Management,Fuel_Price_Index,11,-0.291
+Thermal Management,Fuel_Price_Index,12,-0.242
+Thermal Management,EV_Adoption_Index,0,0.072
+Thermal Management,EV_Adoption_Index,1,0.088
+Thermal Management,EV_Adoption_Index,2,0.097
+Thermal Management,EV_Adoption_Index,3,0.098
+Thermal Management,EV_Adoption_Index,4,0.094
+Thermal Management,EV_Adoption_Index,5,0.091
+Thermal Management,EV_Adoption_Index,6,0.075
+Thermal Management,EV_Adoption_Index,7,0.059
+Thermal Management,EV_Adoption_Index,8,0.06
+Thermal Management,EV_Adoption_Index,9,0.079
+Thermal Management,EV_Adoption_Index,10,0.087
+Thermal Management,EV_Adoption_Index,11,0.11
+Thermal Management,EV_Adoption_Index,12,0.138
+Thermal Management,Raw_Material_Cost_Index,0,-0.347
+Thermal Management,Raw_Material_Cost_Index,1,-0.39
+Thermal Management,Raw_Material_Cost_Index,2,-0.446
+Thermal Management,Raw_Material_Cost_Index,3,-0.476
+Thermal Management,Raw_Material_Cost_Index,4,-0.516
+Thermal Management,Raw_Material_Cost_Index,5,-0.557
+Thermal Management,Raw_Material_Cost_Index,6,-0.599
+Thermal Management,Raw_Material_Cost_Index,7,-0.639
+Thermal Management,Raw_Material_Cost_Index,8,-0.66
+Thermal Management,Raw_Material_Cost_Index,9,-0.669
+Thermal Management,Raw_Material_Cost_Index,10,-0.657
+Thermal Management,Raw_Material_Cost_Index,11,-0.618
+Thermal Management,Raw_Material_Cost_Index,12,-0.538
