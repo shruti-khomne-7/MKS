@@ -8,7 +8,7 @@ import streamlit as st  # noqa: E402
 
 import common as cm  # noqa: E402
 
-cm.page("Data health", "Training data · issues found by the cleaning pipeline, by type and file, before vs after")
+cm.page("Data health", "Issues found by the cleaning pipeline, by type and file, before vs after")
 cm.sidebar_filters()
 rep = cm.load("dq_report.json")
 iss = cm.load("dq_issues.csv")

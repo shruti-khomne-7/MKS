@@ -7,7 +7,7 @@ import streamlit as st  # noqa: E402
 
 import common as cm  # noqa: E402
 
-cm.page("What-if: PMI 3 points lower", "Optional view · the model's forecast rerun with ISM PMI cut by 3 points in every forecast month")
+cm.page("What-if: PMI 3 points lower", "The model's forecast rerun with ISM PMI cut by 3 points in every forecast month")
 sel = cm.sidebar_filters()
 w = cm.load("whatif_pmi.parquet")
 keys = cm.apply(cm.forecasts(), sel)[["SKU_ID", "Region"]].drop_duplicates()

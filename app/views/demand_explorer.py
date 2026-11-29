@@ -10,7 +10,7 @@ import streamlit as st  # noqa: E402
 
 import common as cm  # noqa: E402
 
-cm.page("Demand explorer", "Training data · drill down family -> SKU -> region -> customer with the filters on the left")
+cm.page("Demand explorer", "Drill down family -> SKU -> region -> customer with the filters on the left")
 sel = cm.sidebar_filters()
 hist = cm.apply(cm.history(), sel)
 sm = cm.load("sku_master_clean.parquet")

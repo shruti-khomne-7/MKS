@@ -5,7 +5,7 @@ import pytest
 
 st_testing = pytest.importorskip("streamlit.testing.v1")
 APP = Path(__file__).resolve().parents[1] / "app"
-PAGES = [APP / "Home.py"] + sorted((APP / "pages").glob("*.py"))
+PAGES = sorted((APP / "views").glob("*.py"))
 
 
 @pytest.mark.parametrize("page", PAGES, ids=lambda p: p.stem)

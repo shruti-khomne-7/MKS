@@ -7,7 +7,7 @@ import streamlit as st  # noqa: E402
 
 import common as cm  # noqa: E402
 
-cm.page("Exception list for planners", "Optional view · SKU-regions to review first, ranked by units at stake")
+cm.page("Exception list for planners", "SKU-regions to review first, ranked by units at stake")
 sel = cm.sidebar_filters()
 hist, fc = cm.apply(cm.history(), sel), cm.apply(cm.forecasts(), sel)
 reg = cm.load("anomaly_register.csv")

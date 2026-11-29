@@ -7,7 +7,7 @@ import streamlit as st  # noqa: E402
 
 import common as cm  # noqa: E402
 
-cm.page("Procurement plan (P90)", "Optional view · plan to the P90 so that demand exceeds supply in only about 1 month in 10")
+cm.page("Procurement plan (P90)", "Plan to the P90 so that demand exceeds supply in only about 1 month in 10")
 sel = cm.sidebar_filters()
 fc = cm.apply(cm.forecasts(), sel)
 q = st.radio("Plan to", ["p50", "p90"], index=1, horizontal=True, format_func=str.upper)

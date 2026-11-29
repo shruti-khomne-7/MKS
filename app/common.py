@@ -9,7 +9,7 @@ import streamlit as st
 
 OUT = Path(__file__).resolve().parents[1] / "outputs"
 FC_START = "2026-11"
-GREY, BLUE, LIGHT, INK = "#b9b9be", "#e0675c", "rgba(224,103,92,0.14)", "#1d1d1f"
+GREY, BLUE, LIGHT, INK = "#c7c6c3", "#2383e2", "rgba(35,131,226,0.13)", "#37352f"
 FILTERS = [("family", "Product family", "Product_Family"), ("sku", "SKU", "SKU_ID"), ("region", "Region", "Region"),
            ("channel", "Sales channel", "Sales_Channel"), ("customer", "Customer", "Customer_Name")]
 
@@ -115,14 +115,16 @@ def timeline_chart(hist, fc, sel, value="units", show_demand=True, title=None, h
             xs, ys = x, list(f.p50)
         fig.add_scatter(x=x + x[::-1], y=list(f.p90) + list(f.p10[::-1]), fill="toself", fillcolor=LIGHT,
                         line=dict(width=0), name="P10-P90 range", hoverinfo="skip")
-        fig.add_scatter(x=xs, y=ys, name="Forecast P50", line=dict(color=BLUE, width=2.4, dash="dot"))
-        fig.add_vline(x=FC_START, line=dict(color="#555", width=1, dash="dot"))
-        fig.add_annotation(x=FC_START, y=1.04, yref="paper", text="Forecast starts Nov 2026", showarrow=False,
-                           xanchor="left", font=dict(size=11, color="#555"))
+        fig.add_scatter(x=xs, y=ys, name="Forecast P50", line=dict(color=BLUE, width=2.2, dash="dash"))
+        fig.add_vrect(x0=FC_START, x1=x[-1], fillcolor=BLUE, opacity=0.05, line_width=0, layer="below")
+        fig.add_vline(x=FC_START, line=dict(color="#9b9a97", width=1, dash="dot"))
+        fig.add_annotation(x=FC_START, y=1.04, yref="paper", text="Forecast →", showarrow=False,
+                           xanchor="left", font=dict(size=11, color=BLUE))
     fig.update_layout(height=height, title=title, margin=dict(l=10, r=10, t=50 if title else 30, b=10),
-                      paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", font=dict(family="Manrope, sans-serif"),
+                      paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", font=dict(family="Inter, sans-serif", color="#787774"),
                       legend=dict(orientation="h", y=-0.15), hovermode="x unified",
-                      yaxis_title="Units" if value == "units" else "USD")
+                      yaxis_title="Units" if value == "units" else "USD",
+                      xaxis=dict(showgrid=False), yaxis=dict(gridcolor="#e9e9e7", rangemode="tozero"))
     return fig
 
 
@@ -138,8 +140,37 @@ def fmt(n, unit=""):
     return unit + s
 
 
+PARTS = {"Executive overview": "Both parts", "Data health": "Training data", "Demand explorer": "Training data",
+         "Anomaly monitor": "Training data", "Forecast & accuracy": "Prediction"}
+CSS = """
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+html, body, .stApp, [class*="st-"], button, input, textarea {font-family: Inter, ui-sans-serif, -apple-system, "Segoe UI", sans-serif;}
+.stApp {background: #fbfbfa; color: #37352f;}
+[data-testid="stSidebar"] {background: #f3f3f1; border-right: 1px solid #e9e9e7;}
+[data-testid="stSidebarNav"] span, [data-testid="stSidebarNavLink"] span {color: #37352f;}
+[data-testid="stSidebarNavLink"][aria-current="page"] {background: #ececea;}
+h1 {font-weight: 700 !important; letter-spacing: -0.02em; color: #37352f;}
+h2, h3 {font-weight: 600 !important; color: #37352f;}
+[data-testid="stMetric"] {background: #fff; border: 1px solid #e9e9e7; border-radius: 8px; padding: 12px 16px;}
+[data-testid="stMetricLabel"] {color: #787774;}
+[data-testid="stPlotlyChart"], [data-testid="stDataFrame"] {background: #fff; border: 1px solid #e9e9e7; border-radius: 8px; padding: 6px;}
+[data-baseweb="tag"] {background: #e7f0fa !important; color: #2383e2 !important;}
+[data-testid="stCaptionContainer"] {color: #9b9a97;}
+.part {display: inline-block; font-size: 12px; font-weight: 500; padding: 1px 8px; border-radius: 4px; margin-right: 6px; color: #37352f;}
+hr {border-color: #e9e9e7;}
+</style>
+"""
+PART_BG = {"Both parts": "#e8deee", "Training data": "#eee0da", "Prediction": "#d3e5ef", "Optional view": "#e3e2e0"}
+
+
 def page(title, caption=None):
-    st.set_page_config(page_title=f"Celeris · {title}", layout="wide")
+    try:
+        st.set_page_config(page_title=f"Celeris · {title}", layout="wide")
+    except Exception:  # already set by the navigation entry point
+        pass
+    st.markdown(CSS, unsafe_allow_html=True)
+    part = PARTS.get(title, "Optional view")
     st.title(title)
-    if caption:
-        st.caption(caption)
+    st.markdown(f'<span class="part" style="background:{PART_BG[part]}">{part}</span>'
+                f'<span style="color:#787774">{caption or ""}</span>', unsafe_allow_html=True)

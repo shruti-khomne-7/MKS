@@ -7,7 +7,7 @@ import streamlit as st  # noqa: E402
 
 import common as cm  # noqa: E402
 
-cm.page("Stockouts and lost sales", "Optional view · where supply fell short of demand, and how much was never shipped")
+cm.page("Stockouts and lost sales", "Where supply fell short of demand, and how much was never shipped")
 sel = cm.sidebar_filters()
 so = cm.load("stockouts_clean.parquet")
 hist = cm.apply(cm.history(), sel)

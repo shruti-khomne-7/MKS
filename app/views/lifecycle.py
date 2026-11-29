@@ -8,7 +8,7 @@ import streamlit as st  # noqa: E402
 
 import common as cm  # noqa: E402
 
-cm.page("Lifecycle: launches and end of life", "Optional view · successor SKUs ramp up as predecessors phase out")
+cm.page("Lifecycle: launches and end of life", "Successor SKUs ramp up as predecessors phase out")
 cm.sidebar_filters()
 sm = cm.load("sku_master_clean.parquet")
 hist, fc = cm.history(), cm.forecasts()

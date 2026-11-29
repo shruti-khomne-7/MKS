@@ -6,7 +6,7 @@ import streamlit as st  # noqa: E402
 
 import common as cm  # noqa: E402
 
-cm.page("Data download", "Optional view · every pipeline output, filtered by the sidebar where it has those columns")
+cm.page("Data download", "Every pipeline output, filtered by the sidebar where it has those columns")
 sel = cm.sidebar_filters()
 files = {
     "Forecasts (P10/P50/P90, revenue, rule applied)": "forecasts.parquet",

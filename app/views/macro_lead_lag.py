@@ -7,7 +7,7 @@ import streamlit as st  # noqa: E402
 
 import common as cm  # noqa: E402
 
-cm.page("Macro lead/lag", "Optional view · which indicator leads which family, and by how many months")
+cm.page("Macro lead/lag", "Which indicator leads which family, and by how many months")
 sel = cm.sidebar_filters()
 ll = cm.load("macro_leadlag.csv")
 stab = cm.load("macro_leadlag_stability.csv")

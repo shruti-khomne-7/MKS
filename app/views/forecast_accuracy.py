@@ -9,7 +9,7 @@ import streamlit as st  # noqa: E402
 
 import common as cm  # noqa: E402
 
-cm.page("Forecast & accuracy", "Prediction · forecast vs history, and how accurate the method was in the backtest")
+cm.page("Forecast & accuracy", "Forecast vs history, and how accurate the method was in the backtest")
 sel = cm.sidebar_filters()
 hist, fc = cm.apply(cm.history(), sel), cm.apply(cm.forecasts(), sel)
 st.plotly_chart(cm.timeline_chart(hist, fc, sel, title="Forecast continues the history"), width="stretch")

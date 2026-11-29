@@ -7,7 +7,7 @@ import streamlit as st  # noqa: E402
 
 import common as cm  # noqa: E402
 
-cm.page("Anomaly monitor", "Training data · flagged points with type, reason and action")
+cm.page("Anomaly monitor", "Flagged points with type, reason and action")
 sel = cm.sidebar_filters()
 hist = cm.apply(cm.history(), sel)
 reg = cm.load("anomaly_register.csv")

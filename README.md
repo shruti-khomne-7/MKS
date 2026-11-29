@@ -49,8 +49,13 @@ Business rules from the brief are in `CLAUDE.md`; every data fix is listed in `d
   Totals use ranges measured on totals in the backtest, because errors are correlated across SKUs. P50 adds up
   exactly across business unit, family and region.
 
-## Dashboard (one app, shared filters: family, SKU, region, channel, customer)
+## Dashboard (one app, two parts, shared filters: family, SKU, region, channel, customer)
 
-Required: Executive overview, Data health, Demand explorer, Anomaly monitor, Forecast & accuracy.
-Optional: Macro lead/lag, What-if PMI -3, Procurement plan (P90), Lifecycle, Stockouts and lost sales,
-Exception list, Data download. Every number is read from `outputs/`.
+`streamlit run app/Home.py` opens one app whose sidebar is grouped the way the brief asks:
+
+- **Both parts:** Executive overview (units and revenue from history into the forecast on one timeline, mix by family, region and channel, headline 19-month forecast)
+- **Training data:** Data health, Demand explorer (drill-down family → SKU → region → customer, seasonality, zero months, lifecycle), Anomaly monitor (flagged points on the series with type, reason and action)
+- **Prediction:** Forecast & accuracy (forecast vs history, backtest WAPE and bias by family, region and horizon)
+- **Optional views:** Procurement plan (P90), Exception list, Lifecycle, Stockouts and lost sales, Macro lead/lag, What-if PMI -3, Data download
+
+Every number is read from `outputs/`; history and forecast always share one timeline with the forecast window shaded.
