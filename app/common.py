@@ -9,7 +9,7 @@ import streamlit as st
 
 OUT = Path(__file__).resolve().parents[1] / "outputs"
 FC_START = "2026-11"
-GREY, BLUE, LIGHT = "#8a8f98", "#2f6fdb", "rgba(47,111,219,0.15)"
+GREY, BLUE, LIGHT, INK = "#b9b9be", "#e0675c", "rgba(224,103,92,0.14)", "#1d1d1f"
 FILTERS = [("family", "Product family", "Product_Family"), ("sku", "SKU", "SKU_ID"), ("region", "Region", "Region"),
            ("channel", "Sales channel", "Sales_Channel"), ("customer", "Customer", "Customer_Name")]
 
@@ -99,7 +99,7 @@ def timeline_chart(hist, fc, sel, value="units", show_demand=True, title=None, h
         h = hist.groupby("Date")[["Units_Sold", "demand"]].sum(min_count=1)
         fig.add_scatter(x=h.index, y=h.Units_Sold, name="Shipped (history)", line=dict(color=GREY, width=2))
         if show_demand:
-            fig.add_scatter(x=h.index, y=h.demand, name="Unconstrained demand", line=dict(color=BLUE, width=1.5))
+            fig.add_scatter(x=h.index, y=h.demand, name="Unconstrained demand", line=dict(color=INK, width=1.6))
         last = h.demand.dropna()
     else:
         h = hist.groupby("Date").Revenue_USD.sum(min_count=1)
@@ -115,11 +115,12 @@ def timeline_chart(hist, fc, sel, value="units", show_demand=True, title=None, h
             xs, ys = x, list(f.p50)
         fig.add_scatter(x=x + x[::-1], y=list(f.p90) + list(f.p10[::-1]), fill="toself", fillcolor=LIGHT,
                         line=dict(width=0), name="P10-P90 range", hoverinfo="skip")
-        fig.add_scatter(x=xs, y=ys, name="Forecast P50", line=dict(color=BLUE, width=2.5, dash="dash"))
+        fig.add_scatter(x=xs, y=ys, name="Forecast P50", line=dict(color=BLUE, width=2.4, dash="dot"))
         fig.add_vline(x=FC_START, line=dict(color="#555", width=1, dash="dot"))
         fig.add_annotation(x=FC_START, y=1.04, yref="paper", text="Forecast starts Nov 2026", showarrow=False,
                            xanchor="left", font=dict(size=11, color="#555"))
     fig.update_layout(height=height, title=title, margin=dict(l=10, r=10, t=50 if title else 30, b=10),
+                      paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", font=dict(family="Manrope, sans-serif"),
                       legend=dict(orientation="h", y=-0.15), hovermode="x unified",
                       yaxis_title="Units" if value == "units" else "USD")
     return fig
