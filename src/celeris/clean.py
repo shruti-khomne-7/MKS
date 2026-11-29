@@ -280,8 +280,9 @@ def fill_blank_regions(tr, log):
             else:
                 nxt.append(i)
         blank_idx = nxt
-    for i in blank_idx:
-        log.add(TRAIN, "Region", "region_unresolved", tr.at[i, "Record_ID"], "", "", "row dropped")
+    for i in blank_idx:  # units and revenue kept in the log so the lost volume is visible in Data health
+        log.add(TRAIN, "Region", "region_unresolved", tr.at[i, "Record_ID"], "",
+                f"units={tr.at[i, 'Units_Sold']}; revenue={tr.at[i, 'Revenue_USD']}", "row dropped")
     return tr.drop(index=blank_idx).reset_index(drop=True)
 
 

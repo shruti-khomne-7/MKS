@@ -21,6 +21,17 @@ cm.kpi(c[2], "Revenue = units x price", f"{s['revenue_reconciles_pct_before']}% 
 cm.kpi(c[3], "Months kept as missing (not zero)", f"{s['grid_missing_months']:,}")
 st.caption(f"Cleaned units match the stockout file's shipped units on {s['stockout_shipped_matches_clean_units_pct']}% "
            "of overlapping months: an independent check of the repairs.")
+blank = iss[iss.issue_type == "region_blank"]
+lost = iss[iss.issue_type == "region_unresolved"]
+if len(lost):
+    kv = lost.new_value.astype(str).str.extract(r"units=([-\d.]+|nan|None); revenue=([-\d.]+|nan|None)")
+    lost_units = pd.to_numeric(kv[0], errors="coerce").sum()
+    lost_rev = pd.to_numeric(kv[1], errors="coerce").sum()
+else:
+    lost_units = lost_rev = 0
+st.caption(f"Blank regions: {len(blank) + len(lost):,} rows; {len(blank):,} inferred "
+           f"({', '.join(f'{n} {r}' for r, n in blank.rule.value_counts().items())}); "
+           f"{len(lost):,} dropped because no region could be inferred ({lost_units:,.0f} units, ${lost_rev:,.0f}).")
 
 sev = st.multiselect("Severity", ["error", "info"], default=["error"])
 by = iss[iss.severity.isin(sev)]

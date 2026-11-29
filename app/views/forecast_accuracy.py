@@ -75,6 +75,17 @@ fig.update_layout(height=300, title="Where actuals fell vs the P10-P90 range (he
                   legend_title=None, margin=dict(l=10, r=10, t=40, b=10))
 c1.plotly_chart(fig, width="stretch")
 c1.caption("Inside the range by origin: " + ", ".join(f"{o} {v:.0%}" for o, v in cal["inside_by_origin"].items()))
+covr = cm.load("quantile_coverage_region.csv")
+covr = covr.pivot(index="region", columns="h_bucket", values="inside")[["1-3", "4-6", "7-12", "13-19"]]
+fig = px.imshow(covr, text_auto=".0%", color_continuous_scale="Blues", zmin=0.6, zmax=0.9, aspect="auto",
+                labels=dict(x="Horizon (months)", y="", color="Inside"))
+fig.update_layout(height=280, title="Share of actuals inside P10-P90 by region (held-out, target 80%)",
+                  margin=dict(l=10, r=10, t=40, b=10))
+c1.plotly_chart(fig, width="stretch")
+mc = cm.load("backtest_macro_check.csv")
+mc = mc[mc.segment == "overall"].iloc[0]
+st.caption(f"Leakage check: macro features use only values measured by the forecast origin. With future macro values "
+           f"the backtest WAPE would read {mc.wape_future_macro:.1%}; leak-free it is {mc.wape_leakfree:.1%} (reported).")
 fig = px.bar(imp.sort_values("share"), x="share", y="feature", orientation="h", color_discrete_sequence=[cm.BLUE])
 fig.update_layout(height=360, title="What drives the model (share of gain)", xaxis_tickformat=".0%",
                   margin=dict(l=10, r=10, t=40, b=10))

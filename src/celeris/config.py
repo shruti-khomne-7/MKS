@@ -51,3 +51,6 @@ ORION_SHUTDOWN = ("Orion Driveline", "North America", ["2027-07", "2027-08"])  #
 def ensure_dirs():
     for p in (INTERIM, OUT):
         p.mkdir(parents=True, exist_ok=True)
+
+# Macro features use only values measured up to the forecast origin (no look-ahead in backtest or forecast).
+MACRO_ASOF_ORIGIN = True

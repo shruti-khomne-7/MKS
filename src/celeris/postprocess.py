@@ -32,8 +32,12 @@ def ramp_curve(hist, sm, n=C.HORIZON):
         regions = hist[(hist.SKU_ID == r.SKU_ID) & (hist.demand > 0)].Region.unique()
         old = hist[(hist.SKU_ID == r.Replaces_SKU) & hist.Region.isin(regions)].groupby("Date").demand.sum()
         base = old.reindex(prev).mean()
+        if not base > 0:  # predecessor had no demand in those regions before the launch: no usable ratio
+            continue
         months = [str(pd.Period(start, "M") + k) for k in range(n)]
         curves.append(tot[r.SKU_ID].reindex(months).values / base)
+    if not curves:  # no usable past replacement: flat ramp at 1 (successor = predecessor level)
+        return pd.DataFrame({"month": np.arange(1, n + 1), "p50": 1.0, "p10": 1.0, "p90": 1.0, "pairs": 0})
     arr = np.array(curves)
     out = pd.DataFrame({"month": np.arange(1, n + 1),
                         "p50": np.nanmedian(arr, 0), "p10": np.nanpercentile(arr, 10, 0),
@@ -51,12 +55,15 @@ def eol_taper(hist, sm):
     tot = hist.groupby(["SKU_ID", "Date"]).demand.sum()
     ratios = []
     for r in sm.dropna(subset=["EOL_Date"]).itertuples(index=False):
-        if r.EOL_Date > C.HIST_END:
+        if r.EOL_Date > C.HIST_END or r.SKU_ID not in tot.index.get_level_values(0):
             continue
         e = pd.Period(r.EOL_Date, "M")
         last3 = tot[r.SKU_ID].reindex([str(e - k) for k in range(3)]).mean()
         before = tot[r.SKU_ID].reindex([str(e - k) for k in range(3, 15)]).mean()
-        ratios.append(last3 / before)
+        if before > 0 and np.isfinite(last3):  # skip SKUs with no demand in the year before (no denominator)
+            ratios.append(last3 / before)
+    if not ratios:  # nothing to learn from: no taper
+        return 1.0, ratios
     return float(np.median(ratios)), ratios
 
 
@@ -83,36 +90,51 @@ def run(log=print):
     ramp.to_csv(C.OUT / "launch_ramp.csv", index=False)
     taper, taper_list = eol_taper(hist, sm)
     new = fc[fc.p50.isna()]
+    recent = hist[hist.Date > "2025-10"]
     for sku, g in new.groupby("SKU_ID"):
         info = smi.loc[sku]
         pred = info.Replaces_SKU
-        launch = pd.Period(info.Launch_Date, "M")
-        pred_eol = smi.at[pred, "EOL_Date"]
-        # predecessor's level in each of the successor's regions: history + its forecast, 12 months before taper.
-        # Region-matched, because the successor sells in fewer regions than the predecessor (test.csv);
-        # on the 6 past replacements this predicts successor volume about twice as well as moving the total.
-        cutoff = str(pd.Period(pred_eol, "M") - 3)
-        ph = hist[hist.SKU_ID == pred].groupby(["Region", "Date"]).demand.sum()
-        pf = raw[raw.SKU_ID == pred].groupby(["Region", "Date"]).p50.sum()
-        series = pd.concat([ph, pf]).sort_index()
-        total = series.groupby("Date").sum()
-        total_level = total[total.index <= cutoff].tail(12).mean()
-        fam_mix = hist[(hist.Product_Family == info.Product_Family) & (hist.Date > "2025-10")].groupby("Region").demand.sum()
+        launch = pd.Period(info.Launch_Date, "M") if isinstance(info.Launch_Date, str) else pd.Period(C.FC_START, "M")
         regions = sorted(g.Region.unique())
-        level = {}
-        for reg in regions:
-            s = series.get(reg, pd.Series(dtype=float))
-            v = s[s.index <= cutoff].tail(12).mean() if len(s) else np.nan
-            # region the predecessor never sold in: family's regional share of the predecessor's total
-            level[reg] = v if v > 0 else fam_mix.get(reg, 0) / fam_mix.sum() * total_level
+        fam = recent[recent.Product_Family == info.Product_Family]
+        fam_mix = fam.groupby("Region").demand.sum()
+        # fallback level: median monthly demand of a SKU-region in the same family and region (last 12 months)
+        fam_key = fam.groupby(["SKU_ID", "Region", "Date"]).demand.sum().groupby(["SKU_ID", "Region"]).mean()
+        fam_reg = fam_key.groupby("Region").median()
+        fallback = {r: float(fam_reg.get(r, fam_key.median() if len(fam_key) else 0.0)) for r in regions}
+        level, src = {}, "family median"
+        if isinstance(pred, str) and pred in smi.index and (hist.SKU_ID == pred).any():
+            # predecessor's level in each of the successor's regions: history + its forecast, 12 months before
+            # taper. Region-matched, because the successor sells in fewer regions than the predecessor (test.csv);
+            # on the 6 past replacements this predicts successor volume about twice as well as moving the total.
+            pred_eol = smi.at[pred, "EOL_Date"]
+            cutoff = str(pd.Period(pred_eol, "M") - 3) if isinstance(pred_eol, str) else C.FC_END
+            ph = hist[hist.SKU_ID == pred].groupby(["Region", "Date"]).demand.sum()
+            pf = raw[raw.SKU_ID == pred].groupby(["Region", "Date"]).p50.sum()
+            series = pd.concat([ph, pf]).sort_index()
+            total = series.groupby("Date").sum()
+            total_level = total[total.index <= cutoff].tail(12).mean()
+            for reg in regions:
+                s_ = series.xs(reg, level="Region") if reg in series.index.get_level_values("Region") else pd.Series(dtype=float)
+                v = s_[s_.index <= cutoff].tail(12).mean() if len(s_) else np.nan
+                if v > 0:
+                    level[reg] = v
+                elif total_level > 0 and fam_mix.sum() > 0:
+                    # region the predecessor never sold in: family's regional share of the predecessor's total
+                    level[reg] = fam_mix.get(reg, 0) / fam_mix.sum() * total_level
+                else:
+                    level[reg] = fallback[reg]
+            src = pred
+        for reg in regions:  # guard: never NaN / negative
+            if not (level.get(reg, np.nan) >= 0):
+                level[reg] = fallback[reg]
         for i, row in g.iterrows():
             k = (pd.Period(row.Date, "M") - launch).n + 1
             rr = ramp.iloc[min(k, len(ramp)) - 1]
             for q in ["p10", "p50", "p90"]:
                 fc.at[i, q] = level[row.Region] * rr[q]
-            fc.at[i, "rule"] = f"launch_ramp from {pred}"
-        log(f"  {sku}: replaces {pred}, level in its regions {sum(level.values()):.0f}/month "
-            f"(predecessor total {total_level:.0f}), regions {regions}")
+            fc.at[i, "rule"] = f"launch_ramp from {src}"
+        log(f"  {sku}: level from {src}, {sum(level.values()):.0f}/month in regions {regions}")
 
     # 2. end of life: taper the last 3 months, zero after EOL (rule 5)
     for sku, eol in smi.EOL_Date.dropna().items():

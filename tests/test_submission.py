@@ -78,3 +78,19 @@ def test_quantile_calibration_all_origins_and_horizons():
         below = (g.below_p10 * g.n).sum() / g.n.sum()
         above = (g.above_p90 * g.n).sum() / g.n.sum()
         assert 0.07 <= below <= 0.13 and 0.07 <= above <= 0.13, hb
+
+
+def test_quantile_coverage_by_region_and_no_macro_lookahead():
+    covr = pd.read_csv(C.OUT / "quantile_coverage_region.csv")
+    assert covr.region.nunique() == 6 and covr.h_bucket.nunique() == 4
+    assert covr.inside.between(0.6, 0.95).all()
+    assert C.MACRO_ASOF_ORIGIN
+
+
+def test_macro_features_frozen_at_origin():
+    from celeris import forecast as F
+    P = F.load_panel()
+    T = P.idx("2024-04")
+    f = F.features(P, T, F.active_keys(P, T)[:5])
+    late = f[f.h >= 4]
+    assert (late.ISM_Manufacturing_PMI == P.macro.ISM_Manufacturing_PMI.iloc[T]).all()

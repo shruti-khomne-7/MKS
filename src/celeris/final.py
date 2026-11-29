@@ -4,6 +4,7 @@ Outputs
   data/interim/raw_forecast.parquet     P10/P50/P90 per key-month from the models (before business rules)
   outputs/quantile_calibration.json     P10/P90 scale factors per horizon bucket, fitted on all 5 backtest origins
   outputs/quantile_coverage.csv         held-out P10/P90 coverage by origin and horizon bucket
+  outputs/quantile_coverage_region.csv  held-out P10/P90 coverage by region and horizon bucket
   outputs/feature_importance.csv
   outputs/whatif_pmi.parquet            P50 with PMI -3 points in the forecast window
   outputs/macro_leadlag.csv, macro_leadlag_stability.csv
@@ -70,15 +71,24 @@ def quantile_calibration(P, log=print):
     d["h_bucket"] = d.h.map(h_bucket)
 
     factors = {hb: _fit_factors(g) for hb, g in d.groupby("h_bucket")}
+    d["region"] = P.keys.Region.values[d.key.values]
+    d["fl"], d["fh"] = np.nan, np.nan
     rows = []
     for (o, hb), g in d.groupby(["origin", "h_bucket"]):
         fl_loo, fh_loo = _fit_factors(d[(d.origin != o) & (d.h_bucket == hb)])
+        d.loc[g.index, "fl"], d.loc[g.index, "fh"] = fl_loo, fh_loo
         raw, loo = _coverage(g, 1.0, 1.0), _coverage(g, fl_loo, fh_loo)
         rows.append({"origin": o, "h_bucket": hb, "n": raw["n"],
                      "raw_below_p10": raw["below_p10"], "raw_above_p90": raw["above_p90"],
                      "below_p10": loo["below_p10"], "above_p90": loo["above_p90"], "inside": loo["inside"]})
     cov = pd.DataFrame(rows)
     cov.to_csv(C.OUT / "quantile_coverage.csv", index=False)
+    # held-out coverage by region and horizon bucket (factors from the other 4 origins)
+    d["below"], d["above"] = d.actual < d.fl * d.p10_raw, d.actual > d.fh * d.p90_raw
+    reg = d.groupby(["region", "h_bucket"]).agg(below_p10=("below", "mean"), above_p90=("above", "mean"),
+                                                n=("below", "size")).reset_index()
+    reg["inside"] = 1 - reg.below_p10 - reg.above_p90
+    reg.to_csv(C.OUT / "quantile_coverage_region.csv", index=False)
 
     def wavg(c):
         return float(np.average(cov[c], weights=cov.n))

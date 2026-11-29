@@ -144,9 +144,12 @@ def features(P: Panel, T: int, rows_keys: np.ndarray):
         f["exp_cycle"] = np.where(p > 1, f.on_cycle * size / scale, mean12 / scale)
         f["holiday_days"] = P.hol[reg_idx, t]
         f["to_eol"] = np.clip(P.eol[rows_keys] - t, -5, 60)
+        # macro at t-3, but never later than the origin T: only values already measured when the forecast is
+        # made (no future macro in the backtest; the window's macro path is not used by the model either)
+        tm = min(t - 3, T) if C.MACRO_ASOF_ORIGIN else t - 3
         for c in MACRO:
-            f[c] = P.macro[c].iloc[t - 3]
-            f[c + "_chg"] = P.macro[c].iloc[t - 3] - P.macro[c].iloc[T - 3]
+            f[c] = P.macro[c].iloc[tm]
+            f[c + "_chg"] = P.macro[c].iloc[tm] - P.macro[c].iloc[T - 3]
         for c in CAT:
             f[c] = kmeta[c].values
         f["key"] = rows_keys
