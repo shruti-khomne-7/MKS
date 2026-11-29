@@ -53,6 +53,7 @@ c2.plotly_chart(fig, width="stretch")
 org = pd.DataFrame({o: {models[m]: wb(d, m)["WAPE"] for m in models} for o, d in bt.groupby("origin")}).T
 fig = px.line(org, markers=True)
 fig.update_layout(height=320, title="WAPE by backtest origin", yaxis_tickformat=".0%", legend_title=None,
+                  xaxis_title="Backtest origin", yaxis_title="WAPE",
                   margin=dict(l=10, r=10, t=40, b=10))
 st.plotly_chart(fig, width="stretch")
 
