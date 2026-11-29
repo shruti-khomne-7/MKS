@@ -3,6 +3,8 @@
 Cleans the raw ERP extract, separates data errors from real events, rebuilds unconstrained demand, forecasts
 every SKU x region for Nov 2026 to May 2028 with P10/P50/P90 ranges, and serves a planning dashboard.
 
+**Live dashboard:** https://celeris-control-towerr.streamlit.app
+
 ## Run it
 
 ```bash
