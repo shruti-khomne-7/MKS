@@ -11,7 +11,7 @@ every SKU x region for Nov 2026 to May 2028 with P10/P50/P90 ranges, and serves 
 # 1. copy the 7 competition CSVs into data/raw/
 pip install -r requirements.txt
 python run_pipeline.py          # raw CSVs in data/raw -> everything in outputs/ (about 15 min on 2 cores)
-pytest -q                       # 77 tests: cleaning rules, output invariants, submission, every dashboard page
+pytest -q                       # 84 tests: cleaning rules, output invariants, submission, edge cases, every dashboard page
 streamlit run app/Home.py       # dashboard at http://localhost:8501
 ```
 
