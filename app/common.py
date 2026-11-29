@@ -14,8 +14,14 @@ FILTERS = [("family", "Product family", "Product_Family"), ("sku", "SKU", "SKU_I
            ("channel", "Sales channel", "Sales_Channel"), ("customer", "Customer", "Customer_Name")]
 
 
-@st.cache_data
 def load(name):
+    """Cached by file timestamp and size, so a redeploy with new outputs never serves the old ones."""
+    st_ = (OUT / name).stat()
+    return _load(name, st_.st_mtime_ns, st_.st_size)
+
+
+@st.cache_data
+def _load(name, mtime_ns, size):
     p = OUT / name
     if p.suffix == ".parquet":
         return pd.read_parquet(p)
@@ -32,8 +38,13 @@ def forecasts():
     return load("forecasts.parquet")
 
 
-@st.cache_data
 def key_table():
+    sig = tuple((OUT / n).stat().st_mtime_ns for n in ["demand_history.parquet", "forecasts.parquet"])
+    return _key_table(sig)
+
+
+@st.cache_data
+def _key_table(sig):
     h = history()[["SKU_ID", "Region", "Product_Family", "Sales_Channel", "Customer_Name"]].drop_duplicates()
     f = forecasts()[["SKU_ID", "Region", "Product_Family", "Sales_Channel", "Customer_Name"]].drop_duplicates()
     return pd.concat([h, f]).drop_duplicates()
@@ -56,6 +67,9 @@ def sidebar_filters():
         st.sidebar.caption(f"{keys[['SKU_ID', 'Region']].drop_duplicates().shape[0]:,} SKU-regions match")
     st.sidebar.markdown("---")
     st.sidebar.caption("History Jan 2019 to Oct 2026 · forecast Nov 2026 to May 2028")
+    s = load("forecast_summary.json")
+    if "generated_at" in s:
+        st.sidebar.caption(f"Forecast run {s['generated_at']} · submission.csv md5 {s['submission_md5']}")
     return sel
 
 

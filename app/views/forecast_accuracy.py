@@ -59,9 +59,21 @@ st.plotly_chart(fig, width="stretch")
 cal = cm.load("quantile_calibration.json")
 imp = cm.load("feature_importance.csv").head(12)
 c1, c2 = st.columns(2)
-c1.markdown(f"**P10-P90 calibration** (Mar 2025 origin, {cal['key_months']:,} key-months): "
-            f"{cal['share_below_p10']:.1%} of actuals below P10 and {cal['share_above_p90']:.1%} above P90 "
-            f"after scaling (raw model: {cal['raw_share_below_p10']:.1%} / {cal['raw_share_above_p90']:.1%}).")
+c1.markdown(f"**P10-P90 calibration** ({len(cal['origins'])} backtest origins, {cal['key_months']:,} key-months, "
+            f"scale factors per horizon, scored leave-one-origin-out): {cal['share_below_p10']:.1%} of actuals "
+            f"below P10 and {cal['share_above_p90']:.1%} above P90, target 10% each "
+            f"(raw quantile models: {cal['raw_share_below_p10']:.1%} / {cal['raw_share_above_p90']:.1%}).")
+cov = cm.load("quantile_coverage.csv")
+cov_h = cov.groupby("h_bucket").apply(lambda g: pd.Series({m: (g[m] * g.n).sum() / g.n.sum()
+                                                            for m in ["below_p10", "inside", "above_p90"]}))
+cov_h = cov_h.reindex(["1-3", "4-6", "7-12", "13-19"]).reset_index().melt(id_vars="h_bucket", var_name="share")
+fig = px.bar(cov_h, x="h_bucket", y="value", color="share", barmode="stack",
+             color_discrete_map={"below_p10": cm.GREY, "inside": cm.BLUE, "above_p90": "#9b9a97"},
+             labels={"h_bucket": "Horizon (months)", "value": ""})
+fig.update_layout(height=300, title="Where actuals fell vs the P10-P90 range (held-out)", yaxis_tickformat=".0%",
+                  legend_title=None, margin=dict(l=10, r=10, t=40, b=10))
+c1.plotly_chart(fig, width="stretch")
+c1.caption("Inside the range by origin: " + ", ".join(f"{o} {v:.0%}" for o, v in cal["inside_by_origin"].items()))
 fig = px.bar(imp.sort_values("share"), x="share", y="feature", orientation="h", color_discrete_sequence=[cm.BLUE])
 fig.update_layout(height=360, title="What drives the model (share of gain)", xaxis_tickformat=".0%",
                   margin=dict(l=10, r=10, t=40, b=10))

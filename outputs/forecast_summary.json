@@ -1,7 +1,9 @@
 {
+ "generated_at": "2026-11-29 15:31 UTC",
+ "submission_md5": "4344629751",
  "rows": 58219,
- "units_19m": 2773976,
- "revenue_19m_usd": 2496562336.0699997,
+ "units_19m": 2770155,
+ "revenue_19m_usd": 2489037350.33,
  "eol_taper": 0.549548757618378,
  "orion_factor": 0.2,
  "rules": {

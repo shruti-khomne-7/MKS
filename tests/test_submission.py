@@ -49,3 +49,32 @@ def test_hierarchy_adds_up():
 def test_quantiles_ordered():
     fc = pd.read_parquet(C.OUT / "forecasts.parquet")
     assert ((fc.p10 <= fc.p50 + 1e-9) & (fc.p50 <= fc.p90 + 1e-9)).all()
+
+
+def test_launches_zero_before_launch_and_region_matched():
+    """Successor sells in fewer regions than its predecessor (test.csv); each region inherits that region's
+    volume, so the regional split follows the predecessor's and the total is not inflated."""
+    fc = pd.read_parquet(C.OUT / "forecasts.parquet")
+    hist = pd.read_parquet(C.OUT / "demand_history.parquet")
+    ramp = pd.read_csv(C.OUT / "launch_ramp.csv")
+    for new, old, launch in [("PMP-020", "PMP-003", "2027-06"), ("PTC-029", "PTC-005", "2027-03"),
+                             ("THM-012", "THM-001", "2027-10")]:
+        f = fc[fc.SKU_ID == new]
+        assert f[f.Date < launch].p50.sum() == 0
+        last = f[f.Date == f.Date.max()].set_index("Region").p50
+        k = (pd.Period(f.Date.max(), "M") - pd.Period(launch, "M")).n + 1
+        prev = hist[(hist.SKU_ID == old) & (hist.Date > "2025-10")].groupby("Region").demand.sum() / 12
+        assert last.sum() < prev.sum() * ramp.p50.iloc[k - 1]  # subset of regions: below the full predecessor
+        assert last.corr(prev.reindex(last.index)) > 0.8
+
+
+def test_quantile_calibration_all_origins_and_horizons():
+    import json
+    cal = json.loads((C.OUT / "quantile_calibration.json").read_text())
+    cov = pd.read_csv(C.OUT / "quantile_coverage.csv")
+    assert set(cal["factors"]) == {"1-3", "4-6", "7-12", "13-19"}
+    assert cov.origin.nunique() == 5 and len(cov) == 20
+    for hb, g in cov.groupby("h_bucket"):  # held-out, pooled over origins: close to 10% / 10%
+        below = (g.below_p10 * g.n).sum() / g.n.sum()
+        above = (g.above_p90 * g.n).sum() / g.n.sum()
+        assert 0.07 <= below <= 0.13 and 0.07 <= above <= 0.13, hb

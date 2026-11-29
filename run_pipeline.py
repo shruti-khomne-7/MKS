@@ -1,7 +1,7 @@
 """One command for the whole pipeline: raw files in data/raw -> every file in outputs/.
 
     python run_pipeline.py                 # all stages (about 15 minutes on 2 CPU cores)
-    python run_pipeline.py --stage clean   # one stage: clean | anomalies | backtest | final | post
+    python run_pipeline.py --stage clean   # one stage: clean | anomalies | backtest | final | calibrate | post
     python run_pipeline.py --skip-backtest # reuse the existing backtest (faster rerun)
 """
 import argparse
@@ -13,7 +13,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 
 from celeris import anomalies, clean, final, forecast, postprocess  # noqa: E402
 
-STAGES = ["clean", "anomalies", "backtest", "final", "post"]
+STAGES = ["clean", "anomalies", "backtest", "final", "calibrate", "post"]
+ALL = ["clean", "anomalies", "backtest", "final", "post"]  # final includes calibrate
 
 
 def main():
@@ -21,7 +22,7 @@ def main():
     ap.add_argument("--stage", choices=STAGES)
     ap.add_argument("--skip-backtest", action="store_true")
     a = ap.parse_args()
-    todo = [a.stage] if a.stage else [s for s in STAGES if not (a.skip_backtest and s == "backtest")]
+    todo = [a.stage] if a.stage else [s for s in ALL if not (a.skip_backtest and s == "backtest")]
     t0 = time.time()
     for s in todo:
         t = time.time()
@@ -39,6 +40,10 @@ def main():
             print("  WAPE: " + ", ".join(f"{m} {o[m]:.1%}" for m in ["ma12", "snaive", "cycle_rules", "lgbm_rules"]))
         elif s == "final":
             final.run()
+        elif s == "calibrate":
+            import json
+            cal = final.quantile_calibration(forecast.load_panel())
+            (final.C.OUT / "quantile_calibration.json").write_text(json.dumps(cal, indent=1))
         elif s == "post":
             fc, summ = postprocess.run()
             print(f"  submission.csv: {summ['rows']:,} rows, {summ['units_19m']:,} units over 19 months")

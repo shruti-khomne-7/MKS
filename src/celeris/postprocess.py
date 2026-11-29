@@ -17,18 +17,20 @@ TEST_ROWS = 58219
 
 
 def ramp_curve(hist, sm, n=C.HORIZON):
-    """Successor demand / predecessor's 12-month average, by month since the successor's first sale."""
+    """Successor demand / predecessor's 12-month average in the successor's own regions,
+    by month since the successor's first sale."""
     tot = hist.groupby(["SKU_ID", "Date"]).demand.sum()
     curves = []
     for r in sm.dropna(subset=["Replaces_SKU"]).itertuples(index=False):
         if r.Launch_Date > C.HIST_END or r.SKU_ID not in tot.index.get_level_values(0):
             continue
         new = tot[r.SKU_ID]; new = new[new > 0]
-        old = tot.get(r.Replaces_SKU)
-        if old is None or new.empty:
+        if r.Replaces_SKU not in tot.index.get_level_values(0) or new.empty:
             continue
         start = new.index[0]
         prev = [str(pd.Period(start, "M") - k) for k in range(1, 13)]
+        regions = hist[(hist.SKU_ID == r.SKU_ID) & (hist.demand > 0)].Region.unique()
+        old = hist[(hist.SKU_ID == r.Replaces_SKU) & hist.Region.isin(regions)].groupby("Date").demand.sum()
         base = old.reindex(prev).mean()
         months = [str(pd.Period(start, "M") + k) for k in range(n)]
         curves.append(tot[r.SKU_ID].reindex(months).values / base)
@@ -70,9 +72,11 @@ def run(log=print):
     fc = test.merge(raw[["Date", "SKU_ID", "Region", "p10", "p50", "p90", "trailing0", "period"]],
                     on=["Date", "SKU_ID", "Region"], how="left")
     fc["rule"] = np.where(fc.p50.notna(), "model", "")
-    # quantile scaling from the backtest calibration
-    fc["p10"] = fc.p10 * cal["p10_factor"]
-    fc["p90"] = fc.p90 * cal["p90_factor"]
+    # quantile scaling from the backtest calibration, per horizon bucket (h = 1 for Nov 2026)
+    from .final import h_bucket
+    hb = fc.Date.map(lambda d: h_bucket((pd.Period(d, "M") - pd.Period(C.HIST_END, "M")).n))
+    fc["p10"] = fc.p10 * hb.map(lambda b: cal["factors"][b]["p10"])
+    fc["p90"] = fc.p90 * hb.map(lambda b: cal["factors"][b]["p90"])
 
     # 1. new launches with no history: predecessor level x ramp-up curve, split by region
     ramp = ramp_curve(hist, sm)
@@ -84,26 +88,31 @@ def run(log=print):
         pred = info.Replaces_SKU
         launch = pd.Period(info.Launch_Date, "M")
         pred_eol = smi.at[pred, "EOL_Date"]
-        # predecessor's level: its forecast for the 12 months before taper (or history if earlier)
-        ph = hist[hist.SKU_ID == pred].groupby("Date").demand.sum()
-        pf = raw[raw.SKU_ID == pred].groupby("Date").p50.sum()
-        series = pd.concat([ph, pf]).sort_index()
+        # predecessor's level in each of the successor's regions: history + its forecast, 12 months before taper.
+        # Region-matched, because the successor sells in fewer regions than the predecessor (test.csv);
+        # on the 6 past replacements this predicts successor volume about twice as well as moving the total.
         cutoff = str(pd.Period(pred_eol, "M") - 3)
-        level = series[series.index <= cutoff].tail(12).mean()
-        # split across the successor's regions using the predecessor's regional mix
-        mix = hist[(hist.SKU_ID == pred) & (hist.Date > "2025-10")].groupby("Region").demand.sum()
-        regions = sorted(g.Region.unique())
+        ph = hist[hist.SKU_ID == pred].groupby(["Region", "Date"]).demand.sum()
+        pf = raw[raw.SKU_ID == pred].groupby(["Region", "Date"]).p50.sum()
+        series = pd.concat([ph, pf]).sort_index()
+        total = series.groupby("Date").sum()
+        total_level = total[total.index <= cutoff].tail(12).mean()
         fam_mix = hist[(hist.Product_Family == info.Product_Family) & (hist.Date > "2025-10")].groupby("Region").demand.sum()
-        w = pd.Series({r: mix.get(r, 0) if mix.get(r, 0) > 0 else fam_mix.get(r, 0) / fam_mix.sum() * mix.sum()
-                       for r in regions})
-        w = w / w.sum()
+        regions = sorted(g.Region.unique())
+        level = {}
+        for reg in regions:
+            s = series.get(reg, pd.Series(dtype=float))
+            v = s[s.index <= cutoff].tail(12).mean() if len(s) else np.nan
+            # region the predecessor never sold in: family's regional share of the predecessor's total
+            level[reg] = v if v > 0 else fam_mix.get(reg, 0) / fam_mix.sum() * total_level
         for i, row in g.iterrows():
             k = (pd.Period(row.Date, "M") - launch).n + 1
             rr = ramp.iloc[min(k, len(ramp)) - 1]
             for q in ["p10", "p50", "p90"]:
-                fc.at[i, q] = level * rr[q] * w[row.Region]
+                fc.at[i, q] = level[row.Region] * rr[q]
             fc.at[i, "rule"] = f"launch_ramp from {pred}"
-        log(f"  {sku}: replaces {pred}, level {level:.0f}/month, regions {regions}")
+        log(f"  {sku}: replaces {pred}, level in its regions {sum(level.values()):.0f}/month "
+            f"(predecessor total {total_level:.0f}), regions {regions}")
 
     # 2. end of life: taper the last 3 months, zero after EOL (rule 5)
     for sku, eol in smi.EOL_Date.dropna().items():
@@ -154,7 +163,11 @@ def run(log=print):
     sub.to_csv(C.OUT / "submission.csv", index=False)
     fc.to_parquet(C.OUT / "forecasts.parquet", index=False)
     hierarchy(fc).to_csv(C.OUT / "forecast_hierarchy.csv", index=False)
-    summary = {"rows": len(sub), "units_19m": int(sub.Units_Sold_Forecast.sum()),
+    import hashlib
+    from datetime import datetime, timezone
+    summary = {"generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+               "submission_md5": hashlib.md5((C.OUT / "submission.csv").read_bytes()).hexdigest()[:10],
+               "rows": len(sub), "units_19m": int(sub.Units_Sold_Forecast.sum()),
                "revenue_19m_usd": float(fc.revenue_p50.sum()), "eol_taper": taper,
                "orion_factor": factor, "rules": fc.rule.str.split(" from| x").str[0].value_counts().to_dict()}
     (C.OUT / "forecast_summary.json").write_text(json.dumps(summary, indent=1))

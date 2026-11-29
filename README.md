@@ -26,7 +26,7 @@ The zip already contains a full set of `outputs/`, so the dashboard runs straigh
 | 1 Clean | `src/celeris/clean.py` | `clean_history.parquet`, `dq_issues.csv` (one line per change), `dq_report.json`, clean macro / master / stockouts / events |
 | 2 Anomalies | `src/celeris/anomalies.py` | `demand_history.parquet` (shipped, unconstrained `demand`, `demand_model`), `anomaly_register.csv`, `event_effects.csv` |
 | 3-4 Features, models, backtest | `src/celeris/forecast.py` | `backtest.parquet`, `backtest_metrics.csv` |
-| 4 Final models | `src/celeris/final.py` | P10/P50/P90 models, `quantile_calibration.json`, `feature_importance.csv`, `whatif_pmi.parquet`, `macro_leadlag*.csv` |
+| 4 Final models | `src/celeris/final.py` | P10/P50/P90 models, `quantile_calibration.json`, `quantile_coverage.csv`, `feature_importance.csv`, `whatif_pmi.parquet`, `macro_leadlag*.csv` |
 | 5 Rules and submission | `src/celeris/postprocess.py` | `forecasts.parquet`, `forecast_hierarchy.csv`, `launch_ramp.csv`, `submission.csv` |
 
 Business rules from the brief are in `CLAUDE.md`; every data fix is listed in `docs/issue_catalogue.md`.
@@ -44,12 +44,25 @@ Business rules from the brief are in `CLAUDE.md`; every data fix is listed in `d
   customer / powertrain. Targets are scaled by each key's level and weighted by it, so the loss matches WAPE.
 - **Backtest.** 5 rolling origins (Apr 2023 to Mar 2025), 19 months each, scored on unconstrained demand:
   LightGBM 29.0% WAPE vs seasonal naive 37.0%, cycle-aware 35.4%, 12-month average 49.8%.
-- **Business rules.** New launches = predecessor level x ramp-up curve learned from 6 past replacements;
+- **Business rules.** New launches = predecessor's level *in each of the successor's regions* x ramp-up curve
+  learned from 6 past replacements (successors sell in only 3-4 of the predecessor's 6 regions in test.csv; region-matched
+  transfer predicted past successors about twice as well as moving the total);
   end of life tapered then 0 (rule 5); lost accounts 0; Orion North America Jul-Aug 2027 shutdown x0.2
   (the measured Nexon strike analog).
-- **Ranges.** Quantile models for P10/P90, rescaled so 10% of backtest actuals fall below P10 and 10% above P90.
+- **Ranges.** Quantile models for P10/P90, refit at all 5 backtest origins and rescaled per horizon bucket
+  (1-3, 4-6, 7-12, 13-19 months). Scored leave-one-origin-out: 10.4% of actuals below P10, 10.4% above P90,
+  79% inside, on target in every horizon bucket (`outputs/quantile_coverage.csv`).
   Totals use ranges measured on totals in the backtest, because errors are correlated across SKUs. P50 adds up
   exactly across business unit, family and region.
+
+## Validation checks
+
+| Check | Result |
+|---|---|
+| P10/P90 calibrated across horizons and origins | Held-out coverage 10.4% / 10.4% overall; each horizon bucket within 10-11%; inside-range by origin 77-82% |
+| Every new SKU has a valid predecessor | PMP-020 <- PMP-003, PTC-029 <- PTC-005, THM-012 <- THM-001; all EOL Announced, zero before launch, region-matched |
+| Price escalation | One price per SKU in 2026; x1.045 from Jan 2027 and x1.045 x 1.040 from Jan 2028 (events EV-059, EV-065); past rises matched the calendar within 0.05 pt |
+| Dashboard shows the latest outputs | Cache keyed on file timestamp and size; sidebar shows the forecast run time and the md5 of submission.csv |
 
 ## Dashboard (one app, two parts, shared filters: family, SKU, region, channel, customer)
 

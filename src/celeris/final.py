@@ -2,7 +2,8 @@
 
 Outputs
   data/interim/raw_forecast.parquet     P10/P50/P90 per key-month from the models (before business rules)
-  outputs/quantile_calibration.json     coverage of P10/P90 in the Mar 2025 backtest
+  outputs/quantile_calibration.json     P10/P90 scale factors per horizon bucket, fitted on all 5 backtest origins
+  outputs/quantile_coverage.csv         held-out P10/P90 coverage by origin and horizon bucket
   outputs/feature_importance.csv
   outputs/whatif_pmi.parquet            P50 with PMI -3 points in the forecast window
   outputs/macro_leadlag.csv, macro_leadlag_stability.csv
@@ -22,34 +23,73 @@ def train_set(P, T):
     return tab[tab.t <= T]
 
 
+H_BUCKETS = [(1, 3), (4, 6), (7, 12), (13, 19)]
+GRID_LO = np.round(np.arange(0.0, 1.51, 0.01), 2)
+GRID_HI = np.round(np.arange(0.8, 3.01, 0.01), 2)
+
+
+def h_bucket(h):
+    return next(f"{a}-{b}" for a, b in H_BUCKETS if a <= h <= b)
+
+
+def _fit_factors(d):
+    """Scale factors so that 10% of actuals fall below P10 and 10% above P90 (conformal-style)."""
+    a, lo, hi = d.actual.values, d.p10_raw.values, d.p90_raw.values
+    fl = min(GRID_LO, key=lambda k: abs((a < k * lo).mean() - 0.10))
+    fh = min(GRID_HI, key=lambda k: abs((a > k * hi).mean() - 0.10))
+    return float(fl), float(fh)
+
+
+def _coverage(d, fl, fh):
+    below, above = float((d.actual < fl * d.p10_raw).mean()), float((d.actual > fh * d.p90_raw).mean())
+    return {"below_p10": below, "above_p90": above, "inside": 1 - below - above, "n": int(len(d))}
+
+
 def quantile_calibration(P, log=print):
-    T = P.idx("2025-03")
-    tab = train_set(P, T)
-    ks = F.active_keys(P, T, min_hist=6)
-    f = F.features(P, T, ks)
-    f = f[f.t <= P.idx(C.HIST_END)]
-    a = P.A[f.key.values, f.t.values]
-    ok = ~np.isnan(a)
-    res = {}
-    preds = {}
-    for name, alpha in [("p10", 0.1), ("p90", 0.9)]:
-        m = F.fit_lgbm(tab, objective="quantile", alpha=alpha)
-        preds[name] = np.maximum(m.predict(f[F.feature_names(f)]) * f.scale.values, 0)
-    res["raw_share_below_p10"] = float((a[ok] < preds["p10"][ok]).mean())
-    res["raw_share_above_p90"] = float((a[ok] > preds["p90"][ok]).mean())
-    # conformal-style scaling so that 10% of actuals fall below P10 and 10% above P90
-    grid_lo, grid_hi = np.round(np.arange(0.0, 1.21, 0.02), 2), np.round(np.arange(0.8, 2.01, 0.02), 2)
-    below = {k: float((a[ok] < k * preds["p10"][ok]).mean()) for k in grid_lo}
-    above = {k: float((a[ok] > k * preds["p90"][ok]).mean()) for k in grid_hi}
-    res["p10_factor"] = float(min(below, key=lambda k: abs(below[k] - 0.10)))
-    res["p90_factor"] = float(min(above, key=lambda k: abs(above[k] - 0.10)))
-    res["share_below_p10"] = below[res["p10_factor"]]
-    res["share_above_p90"] = above[res["p90_factor"]]
-    res["share_inside"] = 1 - res["share_below_p10"] - res["share_above_p90"]
-    res["origin"] = "2025-03"
-    res["key_months"] = int(ok.sum())
-    log(f"  quantile calibration: raw {res['raw_share_below_p10']:.1%} below P10 / {res['raw_share_above_p90']:.1%} above P90;"
-        f" after scaling (x{res['p10_factor']}, x{res['p90_factor']}): {res['share_below_p10']:.1%} / {res['share_above_p90']:.1%}")
+    """P10/P90 models refit at every backtest origin; one scale factor pair per horizon bucket, fitted on
+    all origins pooled. Coverage is reported leave-one-origin-out, so the factors are never scored on the
+    origin they were fitted on.
+
+    Writes outputs/quantile_coverage.csv (origin x horizon bucket, raw / held-out / in-sample coverage).
+    """
+    frames = []
+    for o in F.BACKTEST_ORIGINS:
+        T = P.idx(o)
+        tab = train_set(P, T)
+        f = F.features(P, T, F.active_keys(P, T, min_hist=6))
+        f = f[f.t <= P.idx(C.HIST_END)]
+        d = f[["key", "t", "h"]].copy()
+        d["actual"] = P.A[f.key.values, f.t.values]
+        for name, alpha in [("p10", 0.1), ("p90", 0.9)]:
+            m = F.fit_lgbm(tab, objective="quantile", alpha=alpha)
+            d[name + "_raw"] = np.maximum(m.predict(f[F.feature_names(f)]) * f.scale.values, 0)
+        d["origin"] = o
+        frames.append(d[d.actual.notna()])
+        log(f"  calibration origin {o}: {len(frames[-1]):,} key-months")
+    d = pd.concat(frames, ignore_index=True)
+    d["h_bucket"] = d.h.map(h_bucket)
+
+    factors = {hb: _fit_factors(g) for hb, g in d.groupby("h_bucket")}
+    rows = []
+    for (o, hb), g in d.groupby(["origin", "h_bucket"]):
+        fl_loo, fh_loo = _fit_factors(d[(d.origin != o) & (d.h_bucket == hb)])
+        raw, loo = _coverage(g, 1.0, 1.0), _coverage(g, fl_loo, fh_loo)
+        rows.append({"origin": o, "h_bucket": hb, "n": raw["n"],
+                     "raw_below_p10": raw["below_p10"], "raw_above_p90": raw["above_p90"],
+                     "below_p10": loo["below_p10"], "above_p90": loo["above_p90"], "inside": loo["inside"]})
+    cov = pd.DataFrame(rows)
+    cov.to_csv(C.OUT / "quantile_coverage.csv", index=False)
+
+    def wavg(c):
+        return float(np.average(cov[c], weights=cov.n))
+    res = {"method": "per-horizon scale factors fitted on all 5 backtest origins; coverage leave-one-origin-out",
+           "origins": F.BACKTEST_ORIGINS, "key_months": int(len(d)),
+           "factors": {hb: {"p10": fl, "p90": fh} for hb, (fl, fh) in factors.items()},
+           "raw_share_below_p10": wavg("raw_below_p10"), "raw_share_above_p90": wavg("raw_above_p90"),
+           "share_below_p10": wavg("below_p10"), "share_above_p90": wavg("above_p90"), "share_inside": wavg("inside"),
+           "inside_by_origin": cov.groupby("origin").apply(lambda g: float(np.average(g.inside, weights=g.n))).to_dict()}
+    log(f"  quantile calibration (held-out): {res['share_below_p10']:.1%} below P10 / {res['share_above_p90']:.1%} above P90;"
+        f" factors {res['factors']}")
     return res
 
 
